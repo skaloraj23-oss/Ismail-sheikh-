@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport configuration for responsive mobile-first design -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8">
+  <title>ISMAIL &amp; ASA MONI</title>
+
+  <!-- Romantic PWA theme & mobile web app meta tags -->
+  <meta name="theme-color" content="#be123c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ISMAIL &amp; ASA MONI">
+  <meta name="description" content="A romantic keepsake PWA for Ismail & Asa Moni with photo album, love notes, and anniversary memories.">
+
+  <!-- Placeholder link for dynamically generated PWA manifest -->
+  <link id="dynamic-manifest-link" rel="manifest" href="javascript:void(0)">
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="https://placehold.co/180x180/be123c/fff1f2?text=%E2%99%A5">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            blush: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+            },
+            cream: {
+              50: '#fffdf9',
+              100: '#fdf8ee',
+              200: '#faefd9',
+            },
+            gold: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#d97706',
+              600: '#b45309',
+            }
+          },
+          keyframes: {
+            floatHeart: {
+              '0%': { transform: 'translateY(105vh) scale(0.6) rotate(0deg)', opacity: '0' },
+              '15%': { opacity: '0.65' },
+              '85%': { opacity: '0.5' },
+              '100%': { transform: 'translateY(-15vh) scale(1.15) rotate(22deg)', opacity: '0' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 25px rgba(225, 29, 72, 0.22), 0 0 0 1px rgba(251, 191, 36, 0.35)' },
+              '50%': { boxShadow: '0 0 42px rgba(225, 29, 72, 0.38), 0 0 0 2px rgba(251, 191, 36, 0.6)' },
+            },
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(14px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          },
+          animation: {
+            'float-heart': 'floatHeart 11s linear infinite',
+            'pulse-glow': 'pulseGlow 3.6s ease-in-out infinite',
+            'fade-slide-up': 'fadeSlideUp 0.45s ease-out forwards',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle textures and scrollbars */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fffdf9;
+      color: #3f1d28;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .keepsake-lid-pattern {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(244, 63, 94, 0.16) 0%, transparent 50%),
+        linear-gradient(145deg, #fffdf9 0%, #fff1f2 52%, #faefd9 100%);
+    }
+
+    .gold-foil-border {
+      border: 1.5px solid rgba(217, 119, 6, 0.4);
+    }
+
+    /* Hide scrollbars on horizontal pill strips while keeping scroll functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-cream-50 via-blush-50 to-cream-100 text-rose-950 selection:bg-blush-200 selection:text-blush-700">
+
+  <!-- Gentle floating hearts & sparkles background layer -->
+  <div id="floating-hearts-layer" class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- Toast / Message Banner (replaces alert/confirm) -->
+  <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none">
+    <div id="toast-inner" class="flex items-center justify-between gap-3 rounded-2xl bg-rose-900/95 text-cream-50 px-4 py-3 shadow-xl border border-gold-400/40 backdrop-blur-md">
+      <div class="flex items-center gap-2.5 text-sm font-medium">
+        <span id="toast-icon" class="text-gold-300 text-base">♥</span>
+        <span id="toast-message">Saved with love</span>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-rose-200 hover:text-white p-1 rounded-lg text-xs" aria-label="Dismiss notification">✕</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COVER / LOCKED KEEPSAKE BOX SCREEN                                    -->
+  <!-- ===================================================================== -->
+  <main id="cover-screen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-8 sm:py-12">
+    <div class="w-full max-w-md mx-auto">
+      <!-- Top Install / Guide Trigger Pill -->
+      <div class="flex items-center justify-between mb-4 px-1">
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-gold-600 bg-cream-100/90 border border-gold-300/60 px-3 py-1.5 rounded-full shadow-sm">
+          <span>✦</span>
+          <span>Private Keepsake Box</span>
+        </span>
+        <button
+          type="button"
+          onclick="openInstallModal()"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-blush-700 bg-white/95 hover:bg-blush-50 active:scale-95 border border-blush-200 px-3.5 py-1.5 rounded-full shadow-sm transition"
+        >
+          <span>📲</span>
+          <span>Install App</span>
+        </button>
+      </div>
+
+      <!-- Romantic Keepsake Box Cover Card -->
+      <section class="keepsake-lid-pattern gold-foil-border animate-pulse-glow rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        <!-- Decorative Corner Flourishes -->
+        <div class="absolute top-3 left-3 text-gold-500/50 text-lg select-none">❦</div>
+        <div class="absolute top-3 right-3 text-gold-500/50 text-lg select-none">❦</div>
+        <div class="absolute bottom-3 left-3 text-gold-500/50 text-lg select-none">❦</div>
+        <div class="absolute bottom-3 right-3 text-gold-500/50 text-lg select-none">❦</div>
+
+        <!-- Header Emblem & Title -->
+        <div class="text-center mb-6">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blush-600 to-blush-700 text-cream-50 shadow-lg border-2 border-gold-300 mb-3">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-gold-600 font-semibold mb-1">Forever &amp; Always</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-rose-950 tracking-tight leading-tight">
+            ISMAIL &amp; ASA MONI
+          </h1>
+          <p class="font-serif italic text-sm sm:text-base text-rose-800/85 mt-1.5">
+            Enter your name &amp; birthday to unlock our keepsake box
+          </p>
+        </div>
+
+        <!-- Cover Lock / Entry Form -->
+        <form id="unlock-form" onsubmit="handleUnlockBox(event)" class="space-y-4">
+          <div>
+            <label for="visitor-name" class="block text-xs font-semibold uppercase tracking-wider text-rose-900 mb-1.5">
+              Your Name
+            </label>
+            <input
+              id="visitor-name"
+              type="text"
+              required
+              placeholder="e.g., Ismail or Asa Moni"
+              class="w-full rounded-2xl bg-white/90 border border-blush-200 focus:border-blush-500 focus:ring-4 focus:ring-blush-200/60 px-4 py-3 text-sm sm:text-base text-rose-950 placeholder:text-rose-400 outline-none transition"
+            >
+          </div>
+
+          <div>
+            <label for="visitor-dob" class="block text-xs font-semibold uppercase tracking-wider text-rose-900 mb-1.5">
+              Date of Birth
+            </label>
+            <input
+              id="visitor-dob"
+              type="date"
+              required
+              class="w-full rounded-2xl bg-white/90 border border-blush-200 focus:border-blush-500 focus:ring-4 focus:ring-blush-200/60 px-4 py-3 text-sm sm:text-base text-rose-950 outline-none transition"
+            >
+          </div>
+
+          <!-- Inline validation/welcome note -->
+          <div id="cover-feedback" class="hidden rounded-xl bg-blush-100/90 border border-blush-300 text-blush-700 text-xs px-3.5 py-2.5"></div>
+
+          <button
+            type="submit"
+            class="w-full mt-2 rounded-2xl bg-gradient-to-r from-blush-600 via-blush-700 to-rose-800 hover:from-blush-500 hover:to-blush-700 active:scale-[0.99] text-cream-50 font-semibold py-3.5 px-6 shadow-lg shadow-blush-700/25 border border-gold-300/50 flex items-center justify-center gap-2 transition text-sm sm:text-base"
+          >
+            <span>🔓</span>
+            <span>Open Keepsake Box</span>
+            <span>♥</span>
+          </button>
+        </form>
+
+        <!-- Bottom subtle note -->
+        <p class="text-center text-[11px] text-rose-700/75 mt-5">
+          All memories, photos &amp; notes stay safely stored on this device.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- UNLOCKED SANCTUARY APP (ALBUM, NOTEPAD, KEEPSAKES)                    -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden relative z-10 min-h-screen flex flex-col pb-24 sm:pb-12">
+    <!-- Top Romantic Header -->
+    <header class="sticky top-0 z-30 bg-cream-50/90 backdrop-blur-md border-b border-blush-200/80 shadow-sm">
+      <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-blush-600 to-blush-700 text-cream-50 flex items-center justify-center shadow border border-gold-300/70">
+            ♥
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-serif text-base sm:text-lg font-bold text-rose-950 truncate">
+              ISMAIL &amp; ASA MONI
+            </h1>
+            <p id="welcome-badge" class="text-[11px] sm:text-xs text-rose-700 truncate">
+              Welcome, Beloved
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="openInstallModal()"
+            class="inline-flex items-center gap-1 rounded-xl bg-blush-100 hover:bg-blush-200 text-blush-700 text-xs font-semibold px-3 py-2 border border-blush-200 transition"
+            title="Install on phone"
+          >
+            <span>📲</span>
+            <span class="hidden sm:inline">Install</span>
+          </button>
+          <button
+            type="button"
+            onclick="lockBox()"
+            class="inline-flex items-center gap-1 rounded-xl bg-cream-100 hover:bg-cream-200 text-rose-900 text-xs font-semibold px-3 py-2 border border-gold-300/70 transition"
+            title="Lock cover box"
+          >
+            <span>🔒</span>
+            <span class="hidden sm:inline">Lock</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop & Tablet Navigation Tabs -->
+      <nav class="hidden sm:block max-w-4xl mx-auto px-4 pb-2.5" aria-label="Main sections">
+        <div class="grid grid-cols-3 gap-2 bg-blush-100/70 p-1.5 rounded-2xl border border-blush-200/80">
+          <button
+            type="button"
+            data-tab="album"
+            onclick="switchTab('album')"
+            class="tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition"
+          >
+            <span>📷</span>
+            <span>Photo Album</span>
+          </button>
+          <button
+            type="button"
+            data-tab="notepad"
+            onclick="switchTab('notepad')"
+            class="tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition"
+          >
+            <span>💌</span>
+            <span>Love Notepad</span>
+          </button>
+          <button
+            type="button"
+            data-tab="keepsakes"
+            onclick="switchTab('keepsakes')"
+            class="tab-btn flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-semibold transition"
+          >
+            <span>✨</span>
+            <span>Keepsakes</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 pt-5">
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: PHOTO ALBUM                                                  -->
+      <!-- =================================================================== -->
+      <section id="tab-album" class="tab-panel animate-fade-slide-up space-y-6">
+        <div class="rounded-3xl bg-white/90 border border-blush-200/90 p-5 sm:p-6 shadow-md">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-rose-950">Our Memory Album</h2>
+              <p class="text-xs sm:text-sm text-rose-700">Capture precious moments together with sweet captions.</p>
+            </div>
+            <span id="album-count-pill" class="self-start sm:self-auto text-xs font-semibold bg-blush-50 text-blush-700 border border-blush-200 px-3 py-1 rounded-full">
+              0 Photos
+            </span>
+          </div>
+
+          <!-- Add Photo Form -->
+          <form id="photo-form" onsubmit="handleAddPhoto(event)" class="space-y-4 bg-cream-50/90 rounded-2xl p-4 border border-gold-300/50">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="photo-file-input" class="block text-xs font-semibold uppercase tracking-wider text-rose-900 mb-1.5">
+                  Choose Photo from Device
+                </label>
+                <input
+                  id="photo-file-input"
+                  type="file"
+                  accept="image/*"
+                  required
+                  class="w-full text-xs sm:text-sm text-rose-800 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blush-600 file:text-cream-50 hover:file:bg-blush-700 bg-white rounded-xl border border-blush-200 p-1.5 cursor-pointer"
+                >
+              </div>
+              <div>
+                <label for="photo-caption-input" class="block text-xs font-semibold uppercase tracking-wider text-rose-900 mb-1.5">
+                  Sweet Caption
+                </label>
+                <input
+                  id="photo-caption-input"
+                  type="text"
+                  required
+                  placeholder="e.g., Sunset walk with Asa Moni..."
+                  class="w-full rounded-xl bg-white border border-blush-200 focus:border-blush-500 focus:ring-3 focus:ring-blush-200/60 px-3.5 py-2.5 text-sm text-rose-950 placeholder:text-rose-400 outline-none"
+                >
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 active:scale-[0.99] text-cream-50 font-semibold text-sm px-5 py-2.5 shadow transition"
+              >
+                <span>📸</span>
+                <span>Add to Album</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Photo Grid -->
+        <div id="album-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: LOVE NOTEPAD                                                 -->
+      <!-- =================================================================== -->
+      <section id="tab-notepad" class="tab-panel hidden animate-fade-slide-up space-y-6">
+        <div class="rounded-3xl bg-white/90 border border-blush-200/90 p-5 sm:p-6 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-rose-950">Love Notepad &amp; Journal</h2>
+              <p class="text-xs sm:text-sm text-rose-700">Write heartfelt notes, promises, or daily thoughts for each other.</p>
+            </div>
+            <span id="notes-count-pill" class="text-xs font-semibold bg-blush-50 text-blush-700 border border-blush-200 px-3 py-1 rounded-full">
+              0 Notes
+            </span>
+          </div>
+
+          <form id="note-form" onsubmit="handleAddNote(event)" class="space-y-3.5 bg-cream-50/90 rounded-2xl p-4 border border-gold-300/50">
+            <div>
+              <label for="note-title-input" class="block text-xs font-semibold uppercase tracking-wider text-rose-900 mb-1">
+                Note Title
+              </label>
+              <input
+                id="note-title-input"
+                type="text"
+                required
+                placeholder="e.g., My favorite thing about today"
+                class="w-full rounded-xl bg-white border border-blush-200 focus:border-blush-500 focus:ring-3 focus:ring-blush-200/60 px-3.5 py-2.5 text-sm text-rose-950 placeholder:text-rose-400 outline-none"
+              >
+            </div>
+            <div>
+              <label for="note-body-input" class="block text-xs font-semibold uppercase tracking-wider text-rose-900 mb-1">
+                Your Message
+              </label>
+              <textarea
+                id="note-body-input"
+                rows="4"
+                required
+                placeholder="Write from your heart..."
+                class="w-full rounded-xl bg-white border border-blush-200 focus:border-blush-500 focus:ring-3 focus:ring-blush-200/60 px-3.5 py-2.5 text-sm text-rose-950 placeholder:text-rose-400 outline-none resize-y"
+              ></textarea>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 active:scale-[0.99] text-cream-50 font-semibold text-sm px-5 py-2.5 shadow transition"
+              >
+                <span>💌</span>
+                <span>Save Love Note</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Saved Notes List -->
+        <div id="notes-list" class="space-y-4"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: ROMANTIC KEEPSAKES & EXTRAS                                  -->
+      <!-- =================================================================== -->
+      <section id="tab-keepsakes" class="tab-panel hidden animate-fade-slide-up space-y-6">
+
+        <!-- Anniversary / Special Day Counter Card -->
+        <div class="keepsake-lid-pattern gold-foil-border rounded-3xl p-5 sm:p-6 shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-gold-600 font-semibold">Together Since</p>
+              <h2 class="font-serif text-2xl font-bold text-rose-950">Our Special Day Counter</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="anniversary-date-input" class="text-xs font-medium text-rose-800">Start Date:</label>
+              <input
+                id="anniversary-date-input"
+                type="date"
+                onchange="updateAnniversaryDate(this.value)"
+                class="rounded-xl bg-white/95 border border-blush-200 px-3 py-1.5 text-xs sm:text-sm font-medium text-rose-950 outline-none focus:border-blush-500"
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-2xl bg-white/90 border border-blush-200/80 p-3.5 shadow-sm">
+              <div id="counter-days" class="font-serif text-2xl sm:text-3xl font-bold text-blush-700">0</div>
+              <div class="text-[11px] sm:text-xs font-medium text-rose-800 mt-0.5">Days Together</div>
+            </div>
+            <div class="rounded-2xl bg-white/90 border border-blush-200/80 p-3.5 shadow-sm">
+              <div id="counter-months" class="font-serif text-2xl sm:text-3xl font-bold text-gold-600">0</div>
+              <div class="text-[11px] sm:text-xs font-medium text-rose-800 mt-0.5">Months</div>
+            </div>
+            <div class="rounded-2xl bg-white/90 border border-blush-200/80 p-3.5 shadow-sm">
+              <div id="counter-years" class="font-serif text-2xl sm:text-3xl font-bold text-rose-900">0</div>
+              <div class="text-[11px] sm:text-xs font-medium text-rose-800 mt-0.5">Years</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sweet Love Letter & Wish Card -->
+        <div class="rounded-3xl bg-white/90 border border-blush-200/90 p-5 sm:p-6 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-serif text-xl font-bold text-rose-950 flex items-center gap-2">
+              <span>🌹</span>
+              <span>A Letter For Asa Moni &amp; Ismail</span>
+            </h3>
+            <button
+              type="button"
+              onclick="cycleLoveWish()"
+              class="text-xs font-semibold text-blush-700 bg-blush-50 hover:bg-blush-100 border border-blush-200 px-3 py-1.5 rounded-xl transition"
+            >
+              ✦ Next Wish
+            </button>
+          </div>
+          <blockquote id="love-wish-text" class="font-serif italic text-base sm:text-lg text-rose-900 bg-cream-50 border-l-4 border-blush-500 rounded-r-2xl p-4 leading-relaxed">
+            "In every season and every quiet moment, having you beside me makes life feel like a warm song. Here is to ISMAIL &amp; ASA MONI—today, tomorrow, and always."
+          </blockquote>
+        </div>
+
+        <!-- Favorite Memories & Romantic Quotes -->
+        <div class="rounded-3xl bg-white/90 border border-blush-200/90 p-5 sm:p-6 shadow-md space-y-4">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-rose-950">Favorite Memories &amp; Quotes</h3>
+            <p class="text-xs sm:text-sm text-rose-700">Pin little moments or quotes you never want to forget.</p>
+          </div>
+
+          <form id="memory-form" onsubmit="handleAddMemory(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="memory-input"
+              type="text"
+              required
+              placeholder="Add a favorite memory or romantic quote..."
+              class="flex-1 rounded-xl bg-cream-50 border border-blush-200 focus:border-blush-500 focus:ring-3 focus:ring-blush-200/60 px-3.5 py-2.5 text-sm text-rose-950 placeholder:text-rose-400 outline-none"
+            >
+            <button
+              type="submit"
+              class="rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-white font-semibold text-sm px-5 py-2.5 shadow transition shrink-0"
+            >
+              + Add Keepsake
+            </button>
+          </form>
+
+          <ul id="memories-list" class="space-y-2.5"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-cream-50/95 backdrop-blur-md border-t border-blush-200 px-2 py-1.5 shadow-lg" aria-label="Mobile navigation">
+      <div class="grid grid-cols-3 gap-1">
+        <button
+          type="button"
+          data-tab="album"
+          onclick="switchTab('album')"
+          class="mobile-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-semibold transition"
+        >
+          <span class="text-base leading-none mb-1">📷</span>
+          <span>Album</span>
+        </button>
+        <button
+          type="button"
+          data-tab="notepad"
+          onclick="switchTab('notepad')"
+          class="mobile-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-semibold transition"
+        >
+          <span class="text-base leading-none mb-1">💌</span>
+          <span>Notepad</span>
+        </button>
+        <button
+          type="button"
+          data-tab="keepsakes"
+          onclick="switchTab('keepsakes')"
+          class="mobile-tab-btn flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-semibold transition"
+        >
+          <span class="text-base leading-none mb-1">✨</span>
+          <span>Keepsakes</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PHOTO LIGHTBOX MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-rose-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePhotoModal(event)">
+    <div class="bg-cream-50 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gold-300/60" onclick="event.stopPropagation()">
+      <div class="relative bg-rose-950 flex items-center justify-center max-h-[65vh] overflow-hidden">
+        <img id="modal-photo-img" src="" alt="Enlarged memory" class="w-full h-full object-contain max-h-[65vh]">
+        <button
+          type="button"
+          onclick="closePhotoModal()"
+          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center text-sm"
+          aria-label="Close photo preview"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="p-4 sm:p-5">
+        <p id="modal-photo-caption" class="font-serif text-base sm:text-lg text-rose-950 font-medium"></p>
+        <p id="modal-photo-date" class="text-xs text-rose-600 mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PWA INSTALL PROMPT & PHONE GUIDE MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-rose-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeInstallModal(event)">
+    <div class="bg-cream-50 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold-300/70 space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-gold-600">Progressive Web App</span>
+          <h3 class="font-serif text-2xl font-bold text-rose-950">Install ISMAIL &amp; ASA MONI</h3>
+        </div>
+        <button type="button" onclick="closeInstallModal()" class="text-rose-700 hover:text-rose-950 p-1.5 rounded-xl text-sm" aria-label="Close install guide">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-rose-800 leading-relaxed">
+        Add <strong>ISMAIL &amp; ASA MONI</strong> directly to your phone home screen for a full-screen app experience.
+      </p>
+
+      <!-- Native deferred prompt button if supported by browser -->
+      <button
+        id="native-install-btn"
+        type="button"
+        onclick="triggerNativeInstall()"
+        class="hidden w-full rounded-2xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-cream-50 font-semibold py-3 px-4 shadow-md text-sm flex items-center justify-center gap-2 transition"
+      >
+        <span>📲</span>
+        <span>Install Now on Device</span>
+      </button>
+
+      <!-- Step-by-step phone instructions -->
+      <div class="space-y-3 bg-white/90 rounded-2xl p-4 border border-blush-200 text-xs sm:text-sm text-rose-900">
+        <div>
+          <p class="font-bold text-blush-700">Android (Chrome):</p>
+          <p class="text-rose-800 mt-0.5">Tap the <strong>⋮ menu</strong> (top-right) &rarr; tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p>
+        </div>
+        <div class="border-t border-blush-100 pt-2.5">
+          <p class="font-bold text-blush-700">iPhone / iPad (Safari):</p>
+          <p class="text-rose-800 mt-0.5">Tap the <strong>Share</strong> icon (square with arrow) &rarr; scroll down and tap <strong>"Add to Home Screen"</strong>.</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeInstallModal()"
+        class="w-full rounded-xl bg-blush-100 hover:bg-blush-200 text-blush-800 font-semibold py-2.5 text-sm transition"
+      >
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC, PWA MANIFEST & LOCALSTORAGE PERSISTENCE          -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Storage keys for local persistence on the user's device.
+     */
+    const STORAGE_KEYS = {
+      PROFILE: 'ismail_asa_moni_profile_v1',
+      UNLOCKED: 'ismail_asa_moni_unlocked_v1',
+      PHOTOS: 'ismail_asa_moni_photos_v1',
+      NOTES: 'ismail_asa_moni_notes_v1',
+      ANNIVERSARY: 'ismail_asa_moni_anniversary_v1',
+      MEMORIES: 'ismail_asa_moni_memories_v1',
+      ACTIVE_TAB: 'ismail_asa_moni_active_tab_v1',
+    };
+
+    const ROMANTIC_WISHES = [
+      '"In every season and every quiet moment, having you beside me makes life feel like a warm song. Here is to ISMAIL & ASA MONI—today, tomorrow, and always."',
+      '"May our days always be filled with gentle laughter, warm tea, shared dreams, and a love that grows deeper with every passing sunrise."',
+      '"No matter how busy the world gets, this little box holds my favorite truth: my heart feels most at home with you, Asa Moni & Ismail."',
+      '"Every memory we save here is a reminder that true love is built in the tender, everyday moments we choose each other."',
+    ];
+
+    let wishIndex = 0;
+    let deferredInstallPrompt = null;
+    let toastTimeout = null;
+
+    /**
+     * Generates a romantic SVG icon data URL for manifest & Apple touch icon.
+     */
+    function createRomanticIconDataUrl(size = 512) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e11d48"/>
+              <stop offset="100%" stop-color="#881337"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+          <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#fcd34d" stroke-width="8" stroke-opacity="0.75"/>
+          <path d="M256 392 C256 392 118 298 118 194 C118 142 158 106 204 106 C232 106 248 122 256 138 C264 122 280 106 308 106 C354 106 394 142 394 194 C394 298 256 392 256 392 Z" fill="#fff1f2"/>
+          <text x="256" y="446" text-anchor="middle" fill="#fde68a" font-family="Georgia, serif" font-size="28" font-weight="bold">ISMAIL &amp; ASA MONI</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    /**
+     * Dynamically injects a PWA manifest Blob URL so the app is installable.
+     */
+    function setupDynamicManifest() {
+      try {
+        const iconUrl = createRomanticIconDataUrl(512);
+        const appleIconEl = document.getElementById('dynamic-apple-icon');
+        if (appleIconEl) {
+          appleIconEl.href = iconUrl;
+        }
+
+        const manifestObj = {
+          name: 'ISMAIL & ASA MONI',
+          short_name: 'ISMAIL & ASA MONI',
+          description: 'Romantic keepsake app with photo album, love notepad, and anniversary memories.',
+          start_url: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#fffdf9',
+          theme_color: '#be123c',
+          icons: [
+            {
+              src: iconUrl,
+              sizes: '192x192',
+              type: 'image/svg+xml',
+              purpose: 'any maskable',
+            },
+            {
+              src: iconUrl,
+              sizes: '512x512',
+              type: 'image/svg+xml',
+              purpose: 'any maskable',
+            },
+          ],
+        };
+
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        const manifestLink = document.getElementById('dynamic-manifest-link');
+        if (manifestLink) {
+          manifestLink.setAttribute('href', manifestUrl);
+        }
+      } catch (err) {
+        console.warn('Manifest generation skipped:', err);
+      }
+    }
+
+    /**
+     * Registers a lightweight service worker via Blob if supported over HTTPS/localhost.
+     */
+    function setupServiceWorker() {
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'ismail-asa-moni-v1';
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {})));
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              caches.match(event.request).then((cached) => cached || fetch(event.request).catch(() => cached))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {
+          // Safe fallback when sandbox blocks service workers
+        });
+      }
+    }
+
+    /**
+     * Captures beforeinstallprompt so users can trigger native installation.
+     */
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      const nativeBtn = document.getElementById('native-install-btn');
+      if (nativeBtn) {
+        nativeBtn.classList.remove('hidden');
+      }
+    });
+
+    async function triggerNativeInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choiceResult = await deferredInstallPrompt.userChoice;
+      if (choiceResult && choiceResult.outcome === 'accepted') {
+        showToast('ISMAIL & ASA MONI is installing!', '📲');
+      }
+      deferredInstallPrompt = null;
+      document.getElementById('native-install-btn')?.classList.add('hidden');
+      closeInstallModal();
+    }
+
+    function openInstallModal() {
+      document.getElementById('install-modal')?.classList.remove('hidden');
+    }
+
+    function closeInstallModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('install-modal')?.classList.add('hidden');
+    }
+
+    /**
+     * Displays a non-blocking toast message instead of browser alert().
+     */
+    function showToast(message, icon = '♥') {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      const iconEl = document.getElementById('toast-icon');
+      if (!banner || !msgEl || !iconEl) return;
+
+      msgEl.textContent = message;
+      iconEl.textContent = icon;
+      banner.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 3200);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toast-banner');
+      if (!banner) return;
+      banner.classList.remove('opacity-100', 'translate-y-0');
+      banner.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+    }
+
+    /**
+     * Creates gentle floating hearts in the background.
+     */
+    function initFloatingHearts() {
+      const container = document.getElementById('floating-hearts-layer');
+      if (!container) return;
+      const symbols = ['♥', '♡', '✦', '❀'];
+      const count = 14;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.textContent = symbols[i % symbols.length];
+        const leftPercent = Math.round((i / count) * 94 + 2);
+        const duration = 9 + (i % 6) * 1.8;
+        const delay = -(i * 1.4);
+        const size = 14 + (i % 4) * 5;
+
+        el.className = 'absolute text-blush-400/35 select-none animate-float-heart';
+        el.style.left = `${leftPercent}%`;
+        el.style.fontSize = `${size}px`;
+        el.style.animationDuration = `${duration}s`;
+        el.style.animationDelay = `${delay}s`;
+        container.appendChild(el);
+      }
+    }
+
+    /**
+     * Safe JSON read/write helpers for localStorage.
+     */
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        showToast('Storage limit reached. Try removing an older photo.', '⚠');
+      }
+    }
+
+    /**
+     * Seeds initial romantic keepsake memories & notes if first visit.
+     */
+    function seedDefaultKeepsakes() {
+      if (!localStorage.getItem(STORAGE_KEYS.MEMORIES)) {
+        writeStorage(STORAGE_KEYS.MEMORIES, [
+          { id: 'm-1', text: 'Our very first smile and unspoken promise to cherish each other.', date: 'Pinned Memory' },
+          { id: 'm-2', text: 'Every time Ismail calls Asa Moni with warmth and care.', date: 'Favorite Moment' },
+        ]);
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.NOTES)) {
+        writeStorage(STORAGE_KEYS.NOTES, [
+          {
+            id: 'n-1',
+            title: 'For Our Little Keepsake Box',
+            body: 'Welcome to our private corner of the web. Write down sweet reminders, dreams for our future, and little notes that make us smile.',
+            createdAt: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
+          },
+        ]);
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.ANNIVERSARY)) {
+        const todayStr = new Date().toISOString().split('T')[0];
+        writeStorage(STORAGE_KEYS.ANNIVERSARY, todayStr);
+      }
+    }
+
+    /**
+     * Handles unlocking the keepsake box cover with Name & Date of Birth.
+     */
+    function handleUnlockBox(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('visitor-name');
+      const dobInput = document.getElementById('visitor-dob');
+      const feedback = document.getElementById('cover-feedback');
+
+      const name = (nameInput?.value || '').trim();
+      const dob = (dobInput?.value || '').trim();
+
+      if (!name || !dob) {
+        if (feedback) {
+          feedback.textContent = 'Please enter both your name and date of birth to open the box.';
+          feedback.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const formattedDob = formatDob(dob);
+      const profile = { name, dob, formattedDob };
+      writeStorage(STORAGE_KEYS.PROFILE, profile);
+      writeStorage(STORAGE_KEYS.UNLOCKED, true);
+
+      if (feedback) feedback.classList.add('hidden');
+      enterAppShell(profile);
+      showToast(`Unlocked with love for ${name}!`, '🔓');
+    }
+
+    function formatDob(isoDate) {
+      try {
+        const [y, m, d] = isoDate.split('-').map(Number);
+        const dateObj = new Date(y, (m || 1) - 1, d || 1);
+        return dateObj.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
+      } catch (err) {
+        return isoDate;
+      }
+    }
+
+    function enterAppShell(profile) {
+      document.getElementById('cover-screen')?.classList.add('hidden');
+      document.getElementById('app-shell')?.classList.remove('hidden');
+
+      const badge = document.getElementById('welcome-badge');
+      if (badge && profile) {
+        badge.textContent = `Welcome, ${profile.name} • Born ${profile.formattedDob}`;
+      }
+
+      const savedTab = readStorage(STORAGE_KEYS.ACTIVE_TAB, 'album');
+      switchTab(savedTab);
+      renderAlbum();
+      renderNotes();
+      renderKeepsakes();
+    }
+
+    function lockBox() {
+      writeStorage(STORAGE_KEYS.UNLOCKED, false);
+      document.getElementById('app-shell')?.classList.add('hidden');
+      document.getElementById('cover-screen')?.classList.remove('hidden');
+      showToast('Keepsake box locked safely.', '🔒');
+    }
+
+    /**
+     * Switches between Album, Notepad, and Keepsakes tabs on desktop & mobile.
+     */
+    function switchTab(tabName) {
+      const validTabs = ['album', 'notepad', 'keepsakes'];
+      const target = validTabs.includes(tabName) ? tabName : 'album';
+      writeStorage(STORAGE_KEYS.ACTIVE_TAB, target);
+
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+      });
+
+      const activeClasses = ['bg-gradient-to-r', 'from-blush-600', 'to-blush-700', 'text-cream-50', 'shadow'];
+      const inactiveClasses = ['text-rose-800', 'hover:bg-white/70'];
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-tab') === target;
+        btn.classList.remove(...activeClasses, ...inactiveClasses, 'bg-white', 'text-blush-700');
+        if (isSelected) {
+          btn.classList.add(...activeClasses);
+        } else {
+          btn.classList.add(...inactiveClasses);
+        }
+      });
+
+      document.querySelectorAll('.mobile-tab-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-tab') === target;
+        btn.classList.toggle('bg-blush-600', isSelected);
+        btn.classList.toggle('text-cream-50', isSelected);
+        btn.classList.toggle('shadow-sm', isSelected);
+        btn.classList.toggle('text-rose-800', !isSelected);
+      });
+    }
+
+    /**
+     * Compresses an uploaded image file slightly so it fits comfortably in localStorage.
+     */
+    function compressImageFile(file, maxDimension = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read file'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDimension || height > maxDimension) {
+              if (width > height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAddPhoto(event) {
+      event.preventDefault();
+      const fileInput = document.getElementById('photo-file-input');
+      const captionInput = document.getElementById('photo-caption-input');
+      const file = fileInput?.files?.[0];
+      const caption = (captionInput?.value || '').trim();
+
+      if (!file || !caption) return;
+
+      try {
+        const dataUrl = await compressImageFile(file);
+        const photos = readStorage(STORAGE_KEYS.PHOTOS, []);
+        photos.unshift({
+          id: 'p-' + Date.now(),
+          src: dataUrl,
+          caption,
+          date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
+        });
+        writeStorage(STORAGE_KEYS.PHOTOS, photos);
+        renderAlbum();
+
+        fileInput.value = '';
+        captionInput.value = '';
+        showToast('Photo added to your album!', '📷');
+      } catch (err) {
+        showToast('Unable to process that photo. Please try another.', '⚠');
+      }
+    }
+
+    function deletePhoto(photoId) {
+      const photos = readStorage(STORAGE_KEYS.PHOTOS, []).filter((p) => p.id !== photoId);
+      writeStorage(STORAGE_KEYS.PHOTOS, photos);
+      renderAlbum();
+      showToast('Photo removed from album.', '🗑');
+    }
+
+    function openPhotoModal(photoId) {
+      const photo = readStorage(STORAGE_KEYS.PHOTOS, []).find((p) => p.id === photoId);
+      if (!photo) return;
+      const imgEl = document.getElementById('modal-photo-img');
+      const capEl = document.getElementById('modal-photo-caption');
+      const dateEl = document.getElementById('modal-photo-date');
+      if (imgEl) imgEl.src = photo.src;
+      if (capEl) capEl.textContent = photo.caption;
+      if (dateEl) dateEl.textContent = `Added ${photo.date}`;
+      document.getElementById('photo-modal')?.classList.remove('hidden');
+    }
+
+    function closePhotoModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('photo-modal')?.classList.add('hidden');
+    }
+
+    function renderAlbum() {
+      const grid = document.getElementById('album-grid');
+      const countPill = document.getElementById('album-count-pill');
+      if (!grid) return;
+
+      const photos = readStorage(STORAGE_KEYS.PHOTOS, []);
+      if (countPill) {
+        countPill.textContent = `${photos.length} ${photos.length === 1 ? 'Photo' : 'Photos'}`;
+      }
+
+      if (photos.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl bg-white/80 border border-dashed border-blush-300 p-8 text-center">
+            <p class="text-3xl mb-2">🌷</p>
+            <p class="font-serif text-lg font-semibold text-rose-950">Your photo album is waiting for its first memory</p>
+            <p class="text-xs sm:text-sm text-rose-700 mt-1">Upload a favorite picture above to start ISMAIL &amp; ASA MONI's gallery.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = photos.map((photo) => `
+        <article class="group rounded-2xl bg-white border border-blush-200/90 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="relative aspect-[4/3] bg-blush-50 overflow-hidden cursor-pointer" onclick="openPhotoModal('${escapeAttr(photo.id)}')">
+            <img
+              src="${photo.src}"
+              alt="${escapeAttr(photo.caption)}"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x450/ffe4e6/be123c?text=Memory';"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            >
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <p class="font-serif text-sm sm:text-base font-semibold text-rose-950 line-clamp-2">${escapeHtml(photo.caption)}</p>
+              <p class="text-[11px] text-rose-600 mt-1">${escapeHtml(photo.date)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-blush-100">
+              <button
+                type="button"
+                onclick="openPhotoModal('${escapeAttr(photo.id)}')"
+                class="text-xs font-semibold text-blush-700 hover:underline"
+              >
+                View Larger
+              </button>
+              <button
+                type="button"
+                onclick="deletePhoto('${escapeAttr(photo.id)}')"
+                class="text-xs font-medium text-rose-500 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-blush-50 transition"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /**
+     * Love Notepad CRUD handlers.
+     */
+    function handleAddNote(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById('note-title-input');
+      const bodyInput = document.getElementById('note-body-input');
+      const title = (titleInput?.value || '').trim();
+      const body = (bodyInput?.value || '').trim();
+      if (!title || !body) return;
+
+      const notes = readStorage(STORAGE_KEYS.NOTES, []);
+      notes.unshift({
+        id: 'n-' + Date.now(),
+        title,
+        body,
+        createdAt: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
+      });
+      writeStorage(STORAGE_KEYS.NOTES, notes);
+      renderNotes();
+
+      titleInput.value = '';
+      bodyInput.value = '';
+      showToast('Love note saved!', '💌');
+    }
+
+    function deleteNote(noteId) {
+      const notes = readStorage(STORAGE_KEYS.NOTES, []).filter((n) => n.id !== noteId);
+      writeStorage(STORAGE_KEYS.NOTES, notes);
+      renderNotes();
+      showToast('Note deleted.', '🗑');
+    }
+
+    function renderNotes() {
+      const list = document.getElementById('notes-list');
+      const countPill = document.getElementById('notes-count-pill');
+      if (!list) return;
+
+      const notes = readStorage(STORAGE_KEYS.NOTES, []);
+      if (countPill) {
+        countPill.textContent = `${notes.length} ${notes.length === 1 ? 'Note' : 'Notes'}`;
+      }
+
+      if (notes.length === 0) {
+        list.innerHTML = `
+          <div class="rounded-3xl bg-white/80 border border-dashed border-blush-300 p-8 text-center">
+            <p class="text-3xl mb-2">✒️</p>
+            <p class="font-serif text-lg font-semibold text-rose-950">No love notes written yet</p>
+            <p class="text-xs sm:text-sm text-rose-700 mt-1">Write your first note above to keep it forever.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = notes.map((note) => `
+        <article class="rounded-2xl bg-white/95 border border-blush-200/90 p-4 sm:p-5 shadow-sm hover:shadow transition">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-rose-950">${escapeHtml(note.title)}</h3>
+              <p class="text-[11px] text-rose-600 mt-0.5">${escapeHtml(note.createdAt)}</p>
+            </div>
+            <button
+              type="button"
+              onclick="deleteNote('${escapeAttr(note.id)}')"
+              class="text-xs font-medium text-rose-500 hover:text-rose-700 px-2.5 py-1 rounded-xl hover:bg-blush-50 transition shrink-0"
+            >
+              Delete
+            </button>
+          </div>
+          <p class="text-sm text-rose-900/90 whitespace-pre-line mt-3 leading-relaxed">${escapeHtml(note.body)}</p>
+        </article>
+      `).join('');
+    }
+
+    /**
+     * Keepsakes tab: anniversary counter, romantic wishes, and pinned memories.
+     */
+    function updateAnniversaryDate(isoStr) {
+      if (!isoStr) return;
+      writeStorage(STORAGE_KEYS.ANNIVERSARY, isoStr);
+      renderAnniversaryCounter();
+      showToast('Special date updated!', '♥');
+    }
+
+    function renderAnniversaryCounter() {
+      const input = document.getElementById('anniversary-date-input');
+      const savedDate = readStorage(STORAGE_KEYS.ANNIVERSARY, new Date().toISOString().split('T')[0]);
+      if (input && input.value !== savedDate) {
+        input.value = savedDate;
+      }
+
+      const [y, m, d] = savedDate.split('-').map(Number);
+      const start = new Date(y, (m || 1) - 1, d || 1);
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const diffMs = Math.max(0, todayMid - start);
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const totalMonths = Math.floor(totalDays / 30.4375);
+      const totalYears = Math.floor(totalDays / 365.25);
+
+      const daysEl = document.getElementById('counter-days');
+      const monthsEl = document.getElementById('counter-months');
+      const yearsEl = document.getElementById('counter-years');
+
+      if (daysEl) daysEl.textContent = totalDays.toLocaleString();
+      if (monthsEl) monthsEl.textContent = totalMonths.toLocaleString();
+      if (yearsEl) yearsEl.textContent = totalYears.toLocaleString();
+    }
+
+    function cycleLoveWish() {
+      wishIndex = (wishIndex + 1) % ROMANTIC_WISHES.length;
+      const wishEl = document.getElementById('love-wish-text');
+      if (wishEl) {
+        wishEl.textContent = ROMANTIC_WISHES[wishIndex];
+      }
+    }
+
+    function handleAddMemory(event) {
+      event.preventDefault();
+      const input = document.getElementById('memory-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+
+      const memories = readStorage(STORAGE_KEYS.MEMORIES, []);
+      memories.unshift({
+        id: 'mem-' + Date.now(),
+        text,
+        date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+      });
+      writeStorage(STORAGE_KEYS.MEMORIES, memories);
+      renderMemories();
+      input.value = '';
+      showToast('Keepsake memory pinned!', '✨');
+    }
+
+    function deleteMemory(memId) {
+      const memories = readStorage(STORAGE_KEYS.MEMORIES, []).filter((m) => m.id !== memId);
+      writeStorage(STORAGE_KEYS.MEMORIES, memories);
+      renderMemories();
+    }
+
+    function renderMemories() {
+      const list = document.getElementById('memories-list');
+      if (!list) return;
+      const memories = readStorage(STORAGE_KEYS.MEMORIES, []);
+
+      if (memories.length === 0) {
+        list.innerHTML = `<li class="text-xs sm:text-sm text-rose-700 italic">Add a sweet memory or quote above.</li>`;
+        return;
+      }
+
+      list.innerHTML = memories.map((m) => `
+        <li class="flex items-start justify-between gap-3 rounded-2xl bg-cream-50 border border-gold-300/50 px-4 py-3">
+          <div class="flex items-start gap-2.5">
+            <span class="text-gold-600 mt-0.5">✦</span>
+            <div>
+              <p class="text-sm text-rose-950 font-medium">${escapeHtml(m.text)}</p>
+              <span class="text-[11px] text-rose-600">${escapeHtml(m.date)}</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="deleteMemory('${escapeAttr(m.id)}')"
+            class="text-xs text-rose-500 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-blush-100 transition shrink-0"
+            aria-label="Remove memory"
+          >
+            ✕
+          </button>
+        </li>
+      `).join('');
+    }
+
+    function renderKeepsakes() {
+      renderAnniversaryCounter();
+      renderMemories();
+    }
+
+    /**
+     * Escaping helpers to prevent XSS in dynamic HTML templates.
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Initializes the PWA, local storage defaults, and cover/app state.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      setupDynamicManifest();
+      setupServiceWorker();
+      initFloatingHearts();
+      seedDefaultKeepsakes();
+
+      const savedProfile = readStorage(STORAGE_KEYS.PROFILE, null);
+      const isUnlocked = readStorage(STORAGE_KEYS.UNLOCKED, false);
+
+      if (savedProfile) {
+        const nameInput = document.getElementById('visitor-name');
+        const dobInput = document.getElementById('visitor-dob');
+        if (nameInput) nameInput.value = savedProfile.name || '';
+        if (dobInput) dobInput.value = savedProfile.dob || '';
+      }
+
+      if (isUnlocked && savedProfile && savedProfile.name) {
+        enterAppShell(savedProfile);
+      }
+    });
+  </script>
+</body>
+</html>
