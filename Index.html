@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <!-- Viewport configuration for responsive mobile-first design with normal readable scaling -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8">
+  <title>ISMAIL &amp; ASA MONI</title>
+
+  <!-- Romantic PWA theme & mobile web app meta tags -->
+  <meta id="meta-theme-color" name="theme-color" content="#be123c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ISMAIL &amp; ASA MONI">
+  <meta name="description" content="A romantic keepsake PWA for Ismail & Asa Moni created by Md. Ismail Hossain on November 30, 2026.">
+
+  <!-- Dynamically updated manifest & Apple touch icon -->
+  <link id="dynamic-manifest-link" rel="manifest" href="javascript:void(0)">
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="https://placehold.co/180x180/be123c/fff1f2?text=%E2%99%A5">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Inter, Noto Sans Bengali, and Noto Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Bengali', 'Noto Sans Arabic', 'sans-serif'],
+            serif: ['Playfair Display', 'Noto Sans Bengali', 'Noto Sans Arabic', 'serif'],
+          },
+          colors: {
+            blush: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+            },
+            cream: {
+              50: '#fffdf9',
+              100: '#fdf8ee',
+              200: '#faefd9',
+            },
+            gold: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#d97706',
+              600: '#b45309',
+            }
+          },
+          keyframes: {
+            floatHeart: {
+              '0%': { transform: 'translateY(105vh) scale(0.6) rotate(0deg)', opacity: '0' },
+              '15%': { opacity: '0.6' },
+              '85%': { opacity: '0.45' },
+              '100%': { transform: 'translateY(-15vh) scale(1.1) rotate(20deg)', opacity: '0' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 24px rgba(225, 29, 72, 0.2), 0 0 0 1px rgba(251, 191, 36, 0.35)' },
+              '50%': { boxShadow: '0 0 38px rgba(225, 29, 72, 0.35), 0 0 0 2px rgba(251, 191, 36, 0.55)' },
+            },
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          },
+          animation: {
+            'float-heart': 'floatHeart 12s linear infinite',
+            'pulse-glow': 'pulseGlow 3.6s ease-in-out infinite',
+            'fade-slide-up': 'fadeSlideUp 0.35s ease-out forwards',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', 'Noto Sans Arabic', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .keepsake-lid-pattern {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(244, 63, 94, 0.16) 0%, transparent 50%),
+        linear-gradient(145deg, #fffdf9 0%, #fff1f2 52%, #faefd9 100%);
+    }
+
+    html.dark .keepsake-lid-pattern {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(225, 29, 72, 0.2) 0%, transparent 50%),
+        linear-gradient(145deg, #241018 0%, #331320 55%, #1d0c13 100%);
+    }
+
+    .gold-foil-border {
+      border: 1.5px solid rgba(217, 119, 6, 0.42);
+    }
+
+    /* Full-screen viewport gallery modal */
+    .fullscreen-gallery-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 80;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-cream-50 via-blush-50 to-cream-100 dark:from-[#180a10] dark:via-[#261019] dark:to-[#180a10] text-rose-950 dark:text-cream-50 transition-colors duration-200">
+
+  <!-- Gentle floating hearts background layer -->
+  <div id="floating-hearts-layer" class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- Toast / Message Banner -->
+  <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] w-[92%] max-w-md transition-all duration-300 opacity-0 -translate-y-4 pointer-events-none">
+    <div class="flex items-center justify-between gap-3 rounded-2xl bg-rose-900/95 dark:bg-rose-950/95 text-cream-50 px-4 py-3 shadow-xl border border-gold-400/40 backdrop-blur-md">
+      <div class="flex items-center gap-2.5 text-sm font-medium">
+        <span id="toast-icon" class="text-gold-300 text-base">♥</span>
+        <span id="toast-message">Saved</span>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-rose-200 hover:text-white p-1 rounded-lg text-xs" aria-label="Dismiss notification">✕</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COVER / LOCKED KEEPSAKE BOX SCREEN                                    -->
+  <!-- ===================================================================== -->
+  <main id="cover-screen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-6 sm:py-10">
+    <div class="w-full max-w-md mx-auto">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-gold-600 dark:text-gold-300 bg-cream-100/90 dark:bg-rose-950/80 border border-gold-300/60 px-3 py-1.5 rounded-full shadow-sm">
+          <span>✦</span>
+          <span data-i18n="privateKeepsake">Private Keepsake Box</span>
+        </span>
+        <button
+          type="button"
+          onclick="openInstallModal()"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-blush-700 dark:text-blush-200 bg-white/95 dark:bg-rose-950/90 hover:bg-blush-50 active:scale-95 border border-blush-200 dark:border-rose-800 px-3.5 py-1.5 rounded-full shadow-sm transition"
+        >
+          <span>📲</span>
+          <span data-i18n="installApp">Install App</span>
+        </button>
+      </div>
+
+      <section class="keepsake-lid-pattern gold-foil-border animate-pulse-glow rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden">
+        <div class="text-center mb-5">
+          <!-- Profile / App Picture Emblem -->
+          <div class="relative inline-block mb-3">
+            <img
+              id="cover-profile-preview"
+              src=""
+              alt="ISMAIL & ASA MONI emblem"
+              class="w-20 h-20 rounded-2xl object-cover shadow-lg border-2 border-gold-400 mx-auto"
+            >
+            <label
+              title="Choose profile & app picture"
+              class="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-full bg-blush-600 hover:bg-blush-700 text-cream-50 flex items-center justify-center text-xs shadow cursor-pointer border border-gold-300 transition"
+            >
+              📷
+              <input type="file" accept="image/*" onchange="handleProfilePictureUpload(event)" class="hidden">
+            </label>
+          </div>
+
+          <p class="text-xs uppercase tracking-[0.2em] text-gold-600 dark:text-gold-300 font-semibold mb-1" data-i18n="foreverTagline">Forever &amp; Always</p>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold text-rose-950 dark:text-cream-50 tracking-tight leading-tight">
+            ISMAIL &amp; ASA MONI
+          </h1>
+          <p class="font-serif italic text-xs sm:text-sm text-rose-800/85 dark:text-rose-200/85 mt-1" data-i18n="unlockPrompt">
+            Enter your name &amp; birthday to unlock our keepsake box
+          </p>
+        </div>
+
+        <form id="unlock-form" onsubmit="handleUnlockBox(event)" class="space-y-3.5">
+          <div>
+            <label for="visitor-name" class="block text-xs font-semibold uppercase tracking-wider text-rose-900 dark:text-rose-200 mb-1" data-i18n="yourName">
+              Your Name
+            </label>
+            <input
+              id="visitor-name"
+              type="text"
+              required
+              placeholder="e.g., Ismail or Asa Moni"
+              class="w-full rounded-2xl bg-white/90 dark:bg-rose-950/75 border border-blush-200 dark:border-rose-800 focus:border-blush-500 focus:ring-4 focus:ring-blush-200/60 px-4 py-2.5 text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none transition"
+            >
+          </div>
+
+          <div>
+            <label for="visitor-dob" class="block text-xs font-semibold uppercase tracking-wider text-rose-900 dark:text-rose-200 mb-1" data-i18n="dateOfBirth">
+              Date of Birth
+            </label>
+            <input
+              id="visitor-dob"
+              type="date"
+              required
+              class="w-full rounded-2xl bg-white/90 dark:bg-rose-950/75 border border-blush-200 dark:border-rose-800 focus:border-blush-500 focus:ring-4 focus:ring-blush-200/60 px-4 py-2.5 text-sm text-rose-950 dark:text-cream-50 outline-none transition"
+            >
+          </div>
+
+          <div class="flex items-center justify-between pt-0.5">
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-blush-700 dark:text-blush-300 cursor-pointer hover:underline">
+              <span>🖼</span>
+              <span data-i18n="uploadProfileAppPic">Set Profile &amp; App Picture</span>
+              <input type="file" accept="image/*" onchange="handleProfilePictureUpload(event)" class="hidden">
+            </label>
+          </div>
+
+          <div id="cover-feedback" class="hidden rounded-xl bg-blush-100/90 border border-blush-300 text-blush-700 text-xs px-3.5 py-2"></div>
+
+          <button
+            type="submit"
+            class="w-full mt-1 rounded-2xl bg-gradient-to-r from-blush-600 via-blush-700 to-rose-800 hover:from-blush-500 hover:to-blush-700 active:scale-[0.99] text-cream-50 font-semibold py-3 px-5 shadow-lg shadow-blush-700/25 border border-gold-300/50 flex items-center justify-center gap-2 transition text-sm"
+          >
+            <span>🔓</span>
+            <span data-i18n="openKeepsakeBox">Open Keepsake Box</span>
+            <span>♥</span>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- UNLOCKED SANCTUARY APP                                                -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden relative z-10 min-h-screen flex flex-col pb-20 sm:pb-10">
+    <!-- Top Romantic Header -->
+    <header class="sticky top-0 z-30 bg-cream-50/90 dark:bg-[#1c0c13]/90 backdrop-blur-md border-b border-blush-200/80 dark:border-rose-800/80 shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            id="header-profile-pic"
+            src=""
+            alt="Profile picture"
+            class="w-10 h-10 shrink-0 rounded-xl object-cover shadow border border-gold-400/70"
+          >
+          <div class="min-w-0">
+            <h1 class="font-serif text-sm sm:text-base font-bold text-rose-950 dark:text-cream-50 truncate">
+              ISMAIL &amp; ASA MONI
+            </h1>
+            <p id="welcome-badge" class="text-xs text-rose-700 dark:text-rose-300 truncate">
+              Welcome
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            class="inline-flex items-center gap-1 rounded-xl bg-cream-100 dark:bg-rose-900/70 hover:bg-cream-200 text-rose-900 dark:text-cream-50 text-xs font-semibold px-2.5 py-2 border border-gold-300/70 transition"
+            title="Toggle Day / Night Mode"
+          >
+            <span id="header-theme-icon">🌙</span>
+          </button>
+          <button
+            type="button"
+            onclick="openInstallModal()"
+            class="inline-flex items-center gap-1 rounded-xl bg-blush-100 dark:bg-rose-900/70 hover:bg-blush-200 text-blush-700 dark:text-blush-200 text-xs font-semibold px-2.5 py-2 border border-blush-200 dark:border-rose-800 transition"
+            title="Install app"
+          >
+            <span>📲</span>
+            <span class="hidden md:inline" data-i18n="installApp">Install</span>
+          </button>
+          <button
+            type="button"
+            onclick="lockBox()"
+            class="inline-flex items-center gap-1 rounded-xl bg-cream-100 dark:bg-rose-900/70 hover:bg-cream-200 text-rose-900 dark:text-cream-50 text-xs font-semibold px-2.5 py-2 border border-gold-300/70 transition"
+            title="Lock box"
+          >
+            <span>🔒</span>
+            <span class="hidden md:inline" data-i18n="lock">Lock</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop & Tablet 4-Tab Navigation (Home, Album, Notes & Keepsakes, Profile) -->
+      <nav class="hidden sm:block max-w-5xl mx-auto px-4 pb-2.5" aria-label="Main sections">
+        <div class="grid grid-cols-4 gap-2 bg-blush-100/70 dark:bg-rose-900/50 p-1.5 rounded-2xl border border-blush-200/80 dark:border-rose-800/80">
+          <button type="button" data-tab="home" onclick="switchTab('home')" class="tab-btn flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-sm font-semibold transition">
+            <span>🏡</span>
+            <span data-i18n="tabHome">Home</span>
+          </button>
+          <button type="button" data-tab="album" onclick="switchTab('album')" class="tab-btn flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-sm font-semibold transition">
+            <span>📷</span>
+            <span data-i18n="tabAlbum">Album</span>
+          </button>
+          <button type="button" data-tab="notes_keepsakes" onclick="switchTab('notes_keepsakes')" class="tab-btn flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-sm font-semibold transition">
+            <span>💌</span>
+            <span data-i18n="tabNotesKeepsakes">Notes &amp; Keepsakes</span>
+          </button>
+          <button type="button" data-tab="profile" onclick="switchTab('profile')" class="tab-btn flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-sm font-semibold transition">
+            <span>👤</span>
+            <span data-i18n="tabProfile">Profile</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 pt-4">
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: HOMEPAGE HUB                                                 -->
+      <!-- =================================================================== -->
+      <section id="tab-home" class="tab-panel animate-fade-slide-up space-y-5">
+        <!-- Romantic Hero Banner -->
+        <div class="keepsake-lid-pattern gold-foil-border rounded-3xl p-4 sm:p-6 shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <img
+                id="home-main-emblem"
+                src=""
+                alt="ISMAIL & ASA MONI main emblem"
+                class="w-14 h-14 rounded-2xl object-cover border-2 border-gold-400 shadow shrink-0"
+              >
+              <div>
+                <p class="text-xs uppercase tracking-wider text-gold-600 dark:text-gold-300 font-semibold" data-i18n="homeKeepsakeHub">
+                  ISMAIL &amp; ASA MONI Hub
+                </p>
+                <h2 id="home-greeting-title" class="font-serif text-xl sm:text-2xl font-bold text-rose-950 dark:text-cream-50">
+                  Welcome Home
+                </h2>
+                <p class="text-xs sm:text-sm text-rose-800 dark:text-rose-200 mt-0.5" data-i18n="homeHeroSubtitle">
+                  Everything for our memories, notes, dreams, and milestones in one place.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="switchTab('album')"
+                class="rounded-xl bg-blush-600 hover:bg-blush-700 text-cream-50 text-xs font-semibold px-3.5 py-2 shadow transition"
+              >
+                📷 <span data-i18n="tabAlbum">Album</span>
+              </button>
+              <button
+                type="button"
+                onclick="switchTab('notes_keepsakes')"
+                class="rounded-xl bg-white/90 dark:bg-rose-950/70 hover:bg-white text-rose-900 dark:text-cream-50 border border-blush-200 dark:border-rose-700 text-xs font-semibold px-3.5 py-2 transition"
+              >
+                💌 <span data-i18n="tabNotesKeepsakes">Notes &amp; Keepsakes</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Stats Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 pt-4 border-t border-blush-200/70 dark:border-rose-800/70 text-center">
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/65 p-2.5 border border-blush-200/70 dark:border-rose-800/70">
+              <div id="stat-days-together" class="font-serif text-lg font-bold text-blush-700 dark:text-blush-300">0</div>
+              <div class="text-xs text-rose-700 dark:text-rose-300" data-i18n="statDays">Days Together</div>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/65 p-2.5 border border-blush-200/70 dark:border-rose-800/70">
+              <div id="stat-photos-count" class="font-serif text-lg font-bold text-rose-950 dark:text-cream-50">0</div>
+              <div class="text-xs text-rose-700 dark:text-rose-300" data-i18n="statPhotos">Photos</div>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/65 p-2.5 border border-blush-200/70 dark:border-rose-800/70">
+              <div id="stat-videos-count" class="font-serif text-lg font-bold text-gold-600 dark:text-gold-300">0</div>
+              <div class="text-xs text-rose-700 dark:text-rose-300" data-i18n="statVideos">Videos</div>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/65 p-2.5 border border-blush-200/70 dark:border-rose-800/70">
+              <div id="stat-notes-count" class="font-serif text-lg font-bold text-blush-700 dark:text-blush-300">0</div>
+              <div class="text-xs text-rose-700 dark:text-rose-300" data-i18n="statNotes">Love Notes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Homepage Categories Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Category 1: Daily Moments & Check-in -->
+          <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-5 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+                <span>☀️</span>
+                <span data-i18n="catDailyMoments">Daily Moments &amp; Check-in</span>
+              </h3>
+              <button type="button" onclick="switchTab('notes_keepsakes')" class="text-xs font-semibold text-blush-700 dark:text-blush-300 hover:underline" data-i18n="openLink">Open</button>
+            </div>
+            <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300" data-i18n="catDailyDesc">
+              How is today feeling for Ismail &amp; Asa Moni? Pick a mood and drop a quick thought into your notes.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="quickMoodCheckin('Grateful & Warm')" class="text-xs px-2.5 py-1 rounded-full bg-blush-50 dark:bg-rose-900/70 text-blush-700 dark:text-blush-200 border border-blush-200 dark:border-rose-700 hover:bg-blush-100 transition">♥ Grateful</button>
+              <button type="button" onclick="quickMoodCheckin('Smiling Together')" class="text-xs px-2.5 py-1 rounded-full bg-cream-100 dark:bg-rose-900/70 text-gold-600 dark:text-gold-300 border border-gold-300/60 hover:bg-cream-200 transition">😊 Smiling</button>
+              <button type="button" onclick="quickMoodCheckin('Peaceful Day')" class="text-xs px-2.5 py-1 rounded-full bg-blush-50 dark:bg-rose-900/70 text-rose-800 dark:text-rose-200 border border-blush-200 dark:border-rose-700 hover:bg-blush-100 transition">🌿 Peaceful</button>
+            </div>
+          </div>
+
+          <!-- Category 2: Anniversary & Milestones -->
+          <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-5 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-base sm:text-lg font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+                <span>🗓</span>
+                <span data-i18n="catMilestones">Anniversary &amp; Milestones</span>
+              </h3>
+              <button type="button" onclick="switchTab('notes_keepsakes')" class="text-xs font-semibold text-blush-700 dark:text-blush-300 hover:underline" data-i18n="manageLink">Manage</button>
+            </div>
+            <p id="home-milestone-summary" class="text-xs sm:text-sm text-rose-800 dark:text-rose-200 leading-relaxed">
+              Celebrating our story created on November 30, 2026 by Md. Ismail Hossain.
+            </p>
+            <div class="text-xs text-gold-600 dark:text-gold-300 font-medium">
+              ✦ <span data-i18n="milestoneHighlight">Every day together is a milestone worth keeping.</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Shared Dreams & Goals -->
+          <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-5 shadow-md space-y-3">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+              <span>🌟</span>
+              <span data-i18n="catDreamsGoals">Shared Dreams &amp; Goals</span>
+            </h3>
+            <form id="home-goal-form" onsubmit="handleAddGoal(event)" class="flex gap-2">
+              <input
+                id="home-goal-input"
+                type="text"
+                required
+                placeholder="Add a dream or goal together..."
+                class="flex-1 rounded-xl bg-cream-50 dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 px-3 py-1.5 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+              >
+              <button type="submit" class="rounded-xl bg-blush-600 hover:bg-blush-700 text-cream-50 text-xs font-semibold px-3 py-1.5 transition shrink-0">
+                +
+              </button>
+            </form>
+            <ul id="home-goals-list" class="space-y-1.5 max-h-40 overflow-y-auto"></ul>
+          </div>
+
+          <!-- Category 4: Little Reminders & Quick Hub Actions -->
+          <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-5 shadow-md space-y-3">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+              <span>📌</span>
+              <span data-i18n="catRemindersHub">Reminders &amp; Quick Hub</span>
+            </h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-rose-800 dark:text-rose-200">
+              <li class="flex items-center gap-2 rounded-xl bg-cream-50 dark:bg-rose-900/40 px-3 py-2 border border-gold-300/40">
+                <span>♥</span>
+                <span data-i18n="reminderOne">Keep photos &amp; videos organized in the Album tab.</span>
+              </li>
+              <li class="flex items-center gap-2 rounded-xl bg-cream-50 dark:bg-rose-900/40 px-3 py-2 border border-gold-300/40">
+                <span>🌐</span>
+                <span data-i18n="reminderTwo">Switch theme, language, or Gmail login in Profile.</span>
+              </li>
+            </ul>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="switchTab('album')" class="rounded-xl bg-blush-50 dark:bg-rose-900/70 hover:bg-blush-100 text-blush-700 dark:text-blush-200 border border-blush-200 dark:border-rose-700 text-xs font-semibold py-2 px-3 transition">
+                🎬 <span data-i18n="goToMedia">Photos &amp; Videos</span>
+              </button>
+              <button type="button" onclick="switchTab('profile')" class="rounded-xl bg-cream-100 dark:bg-rose-900/70 hover:bg-cream-200 text-rose-900 dark:text-cream-50 border border-gold-300/60 text-xs font-semibold py-2 px-3 transition">
+                ⚙ <span data-i18n="goToProfile">Profile &amp; Settings</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: ALBUM (PHOTOS WITH CAPTIONS + VIDEOS WITH CAPTIONS)          -->
+      <!-- =================================================================== -->
+      <section id="tab-album" class="tab-panel hidden animate-fade-slide-up space-y-5">
+        <!-- Section 1: Add Photos with Captions -->
+        <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-5 shadow-md space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-lg sm:text-xl font-bold text-rose-950 dark:text-cream-50" data-i18n="photosSectionTitle">
+                Add Photos with Captions
+              </h2>
+              <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300" data-i18n="photosSectionDesc">
+                Compact photo cards in normal view; tap any photo for true full-screen gallery view.
+              </p>
+            </div>
+            <span id="album-count-pill" class="text-xs font-semibold bg-blush-50 dark:bg-rose-900/70 text-blush-700 dark:text-blush-200 border border-blush-200 dark:border-rose-700 px-3 py-1 rounded-full shrink-0">
+              0 Photos
+            </span>
+          </div>
+
+          <form id="photo-form" onsubmit="handleAddPhoto(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-cream-50/90 dark:bg-rose-900/35 rounded-2xl p-3.5 border border-gold-300/50">
+            <div class="sm:col-span-5">
+              <label for="photo-file-input" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="choosePhoto">
+                Choose Photo
+              </label>
+              <input
+                id="photo-file-input"
+                type="file"
+                accept="image/*"
+                required
+                class="w-full text-xs text-rose-800 dark:text-rose-200 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blush-600 file:text-cream-50 hover:file:bg-blush-700 bg-white dark:bg-rose-950/70 rounded-xl border border-blush-200 dark:border-rose-700 p-1 cursor-pointer"
+              >
+            </div>
+            <div class="sm:col-span-5">
+              <label for="photo-caption-input" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="sweetCaption">
+                Photo Caption
+              </label>
+              <input
+                id="photo-caption-input"
+                type="text"
+                required
+                placeholder="Write a photo caption..."
+                class="w-full rounded-xl bg-white dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3 py-2 text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+              >
+            </div>
+            <div class="sm:col-span-2 flex items-end">
+              <button
+                type="submit"
+                class="w-full rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-cream-50 font-semibold text-xs sm:text-sm py-2.5 px-3 shadow transition flex items-center justify-center gap-1"
+              >
+                <span>📷</span>
+                <span data-i18n="addPhoto">Add</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Compact Photo Thumbnails Grid -->
+          <div id="album-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5 sm:gap-3.5"></div>
+        </div>
+
+        <!-- Section 2: Add Videos with Captions -->
+        <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-5 shadow-md space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-lg sm:text-xl font-bold text-rose-950 dark:text-cream-50" data-i18n="videosSectionTitle">
+                Add Videos with Captions
+              </h2>
+              <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300" data-i18n="videosSectionDesc">
+                Upload a video clip or paste a video link with a caption and watch full screen.
+              </p>
+            </div>
+            <span id="video-count-pill" class="text-xs font-semibold bg-cream-100 dark:bg-rose-900/70 text-gold-600 dark:text-gold-300 border border-gold-300/60 px-3 py-1 rounded-full shrink-0">
+              0 Videos
+            </span>
+          </div>
+
+          <form id="video-form" onsubmit="handleAddVideo(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-cream-50/90 dark:bg-rose-900/35 rounded-2xl p-3.5 border border-gold-300/50">
+            <div class="sm:col-span-4">
+              <label for="video-file-input" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="chooseVideoFile">
+                Video File (Optional)
+              </label>
+              <input
+                id="video-file-input"
+                type="file"
+                accept="video/*"
+                class="w-full text-xs text-rose-800 dark:text-rose-200 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-white hover:file:bg-gold-600 bg-white dark:bg-rose-950/70 rounded-xl border border-blush-200 dark:border-rose-700 p-1 cursor-pointer"
+              >
+            </div>
+            <div class="sm:col-span-4">
+              <label for="video-url-input" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="videoUrlLabel">
+                Or Video Link (MP4 / WebM)
+              </label>
+              <input
+                id="video-url-input"
+                type="url"
+                placeholder="https://example.com/clip.mp4"
+                class="w-full rounded-xl bg-white dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+              >
+            </div>
+            <div class="sm:col-span-2">
+              <label for="video-caption-input" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="videoCaptionLabel">
+                Caption
+              </label>
+              <input
+                id="video-caption-input"
+                type="text"
+                required
+                placeholder="Video caption..."
+                class="w-full rounded-xl bg-white dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3 py-2 text-xs sm:text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+              >
+            </div>
+            <div class="sm:col-span-2 flex items-end">
+              <button
+                type="submit"
+                class="w-full rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-white font-semibold text-xs sm:text-sm py-2.5 px-3 shadow transition flex items-center justify-center gap-1"
+              >
+                <span>🎬</span>
+                <span data-i18n="addVideo">Add</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Compact Video Cards Grid -->
+          <div id="video-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: NOTES & KEEPSAKES (MERGED NOTEPAD + COUNTER + WISHES + MEMORIES) -->
+      <!-- =================================================================== -->
+      <section id="tab-notes_keepsakes" class="tab-panel hidden animate-fade-slide-up space-y-5">
+        <!-- Special Day Counter -->
+        <div class="keepsake-lid-pattern gold-foil-border rounded-3xl p-4 sm:p-6 shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-gold-600 dark:text-gold-300 font-semibold" data-i18n="togetherSince">Together Since</p>
+              <h2 class="font-serif text-xl font-bold text-rose-950 dark:text-cream-50" data-i18n="specialDayCounter">Special Day Counter</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="anniversary-date-input" class="text-xs font-medium text-rose-800 dark:text-rose-200" data-i18n="startDate">Start Date:</label>
+              <input
+                id="anniversary-date-input"
+                type="date"
+                onchange="updateAnniversaryDate(this.value)"
+                class="rounded-xl bg-white/95 dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 px-3 py-1.5 text-xs sm:text-sm text-rose-950 dark:text-cream-50 outline-none"
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-2xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/80 dark:border-rose-800/80 p-3 shadow-sm">
+              <div id="counter-days" class="font-serif text-xl sm:text-2xl font-bold text-blush-700 dark:text-blush-300">0</div>
+              <div class="text-xs text-rose-800 dark:text-rose-200 mt-0.5" data-i18n="daysLabel">Days</div>
+            </div>
+            <div class="rounded-2xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/80 dark:border-rose-800/80 p-3 shadow-sm">
+              <div id="counter-months" class="font-serif text-xl sm:text-2xl font-bold text-gold-600 dark:text-gold-300">0</div>
+              <div class="text-xs text-rose-800 dark:text-rose-200 mt-0.5" data-i18n="monthsLabel">Months</div>
+            </div>
+            <div class="rounded-2xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/80 dark:border-rose-800/80 p-3 shadow-sm">
+              <div id="counter-years" class="font-serif text-xl sm:text-2xl font-bold text-rose-900 dark:text-cream-50">0</div>
+              <div class="text-xs text-rose-800 dark:text-rose-200 mt-0.5" data-i18n="yearsLabel">Years</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Love Notepad Section -->
+        <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-6 shadow-md space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-rose-950 dark:text-cream-50" data-i18n="notepadTitle">Love Notepad</h2>
+              <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300" data-i18n="notepadSubtitle">Write sweet notes and promises for Ismail &amp; Asa Moni.</p>
+            </div>
+            <span id="notes-count-pill" class="text-xs font-semibold bg-blush-50 dark:bg-rose-900/70 text-blush-700 dark:text-blush-200 border border-blush-200 dark:border-rose-700 px-3 py-1 rounded-full">
+              0 Notes
+            </span>
+          </div>
+
+          <form id="note-form" onsubmit="handleAddNote(event)" class="space-y-3 bg-cream-50/90 dark:bg-rose-900/35 rounded-2xl p-4 border border-gold-300/50">
+            <div>
+              <label for="note-title-input" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="noteTitleLabel">
+                Note Title
+              </label>
+              <input
+                id="note-title-input"
+                type="text"
+                required
+                placeholder="e.g., A little reminder for today"
+                class="w-full rounded-xl bg-white dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+              >
+            </div>
+            <div>
+              <label for="note-body-input" class="block text-xs font-semibold text-rose-900 dark:text-rose-200 mb-1" data-i18n="noteBodyLabel">
+                Message
+              </label>
+              <textarea
+                id="note-body-input"
+                rows="3"
+                required
+                placeholder="Write your note here..."
+                class="w-full rounded-xl bg-white dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none resize-y"
+              ></textarea>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-cream-50 font-semibold text-sm px-5 py-2.5 shadow transition"
+              >
+                <span>💌</span>
+                <span data-i18n="saveNote">Save Note</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="notes-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Love Wish Card -->
+        <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-6 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="font-serif text-lg font-bold text-rose-950 dark:text-cream-50 flex items-center gap-2">
+              <span>🌹</span>
+              <span data-i18n="loveLetterHeading">For Ismail &amp; Asa Moni</span>
+            </h3>
+            <button
+              type="button"
+              onclick="cycleLoveWish()"
+              class="text-xs font-semibold text-blush-700 dark:text-blush-200 bg-blush-50 dark:bg-rose-900/70 hover:bg-blush-100 border border-blush-200 dark:border-rose-700 px-3 py-1.5 rounded-xl transition"
+            >
+              ✦ <span data-i18n="nextWish">Next Wish</span>
+            </button>
+          </div>
+          <blockquote id="love-wish-text" class="font-serif italic text-sm sm:text-base text-rose-900 dark:text-rose-100 bg-cream-50 dark:bg-rose-900/40 border-l-4 border-blush-500 rounded-r-2xl p-4 leading-relaxed"></blockquote>
+        </div>
+
+        <!-- Pinned Memories -->
+        <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-6 shadow-md space-y-3.5">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-rose-950 dark:text-cream-50" data-i18n="pinnedMemories">Pinned Memories</h3>
+            <p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300" data-i18n="pinnedSubtitle">Save favorite moments or quotes.</p>
+          </div>
+
+          <form id="memory-form" onsubmit="handleAddMemory(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="memory-input"
+              type="text"
+              required
+              placeholder="Write a favorite memory..."
+              class="flex-1 rounded-xl bg-cream-50 dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+            >
+            <button
+              type="submit"
+              class="rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-white font-semibold text-sm px-4 py-2 shadow transition shrink-0"
+              data-i18n="pinMemory"
+            >
+              + Pin
+            </button>
+          </form>
+
+          <ul id="memories-list" class="space-y-2.5"></ul>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: PROFILE & SETTINGS (4TH SLOT ON RIGHT)                      -->
+      <!-- =================================================================== -->
+      <section id="tab-profile" class="tab-panel hidden animate-fade-slide-up space-y-5">
+        <!-- Organized Identity Card: Main App Name + Original Main Picture + Custom Profile Picture -->
+        <div class="rounded-3xl bg-white/90 dark:bg-rose-950/65 border border-blush-200/90 dark:border-rose-800/80 p-4 sm:p-6 shadow-md space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-4 border-b border-blush-100 dark:border-rose-800/70">
+            <!-- Main App Name & Original Main Picture Preserved -->
+            <div class="flex items-center gap-3.5 rounded-2xl bg-cream-50 dark:bg-rose-900/40 p-3.5 border border-gold-300/50">
+              <img
+                id="original-main-picture"
+                src=""
+                alt="ISMAIL & ASA MONI original main picture"
+                class="w-16 h-16 rounded-2xl object-cover border-2 border-blush-500 shadow shrink-0"
+              >
+              <div class="min-w-0">
+                <span class="text-[11px] uppercase tracking-wider font-semibold text-gold-600 dark:text-gold-300" data-i18n="mainAppIdentity">
+                  Main App &amp; Emblem
+                </span>
+                <h2 class="font-serif text-lg sm:text-xl font-bold text-rose-950 dark:text-cream-50 truncate">
+                  ISMAIL &amp; ASA MONI
+                </h2>
+                <p class="text-xs text-rose-700 dark:text-rose-300" data-i18n="originalPictureNote">
+                  Original keepsake emblem preserved.
+                </p>
+              </div>
+            </div>
+
+            <!-- User Profile Picture & Change Profile Picture Action -->
+            <div class="flex items-center justify-between gap-3 rounded-2xl bg-blush-50/70 dark:bg-rose-900/35 p-3.5 border border-blush-200/80 dark:border-rose-800/70">
+              <div class="flex items-center gap-3 min-w-0">
+                <img
+                  id="settings-profile-pic"
+                  src=""
+                  alt="Active profile picture"
+                  class="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400 shadow shrink-0"
+                >
+                <div class="min-w-0">
+                  <span class="text-[11px] uppercase tracking-wider font-semibold text-blush-700 dark:text-blush-300" data-i18n="yourProfileLabel">
+                    Your Profile
+                  </span>
+                  <p id="profile-summary-text" class="text-sm font-bold text-rose-950 dark:text-cream-50 truncate">ISMAIL &amp; ASA MONI</p>
+                  <label class="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-blush-700 dark:text-blush-300 cursor-pointer hover:underline">
+                    <span>📷</span>
+                    <span data-i18n="changeProfilePic">Change Profile Picture</span>
+                    <input type="file" accept="image/*" onchange="handleProfilePictureUpload(event)" class="hidden">
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day / Night Theme Toggle -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-rose-950 dark:text-cream-50" data-i18n="themeModeLabel">Day / Night Theme</h3>
+              <p class="text-xs text-rose-700 dark:text-rose-300" data-i18n="themeDesc">Switch smoothly between bright day and cozy night mode.</p>
+            </div>
+            <button
+              type="button"
+              onclick="toggleDarkMode()"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-blush-600 hover:bg-blush-700 text-cream-50 text-xs sm:text-sm font-semibold px-4 py-2.5 shadow transition self-start sm:self-auto"
+            >
+              <span id="settings-theme-icon">🌙</span>
+              <span id="settings-theme-text">Night Mode</span>
+            </button>
+          </div>
+
+          <!-- Language Switcher: English, Bangla, Arabic -->
+          <div class="pt-3 border-t border-blush-100 dark:border-rose-800/70">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-rose-900 dark:text-rose-200 mb-2" data-i18n="languageLabel">
+              Language / ভাষা / اللغة
+            </label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="lang-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition">
+                English
+              </button>
+              <button type="button" onclick="setLanguage('bn')" data-lang-btn="bn" class="lang-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition">
+                বাংলা (Bangla)
+              </button>
+              <button type="button" onclick="setLanguage('ar')" data-lang-btn="ar" class="lang-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition">
+                العربية (Arabic)
+              </button>
+            </div>
+          </div>
+
+          <!-- Permanent Login with Gmail -->
+          <div class="rounded-2xl bg-cream-50 dark:bg-rose-900/35 border border-gold-300/50 p-4 space-y-3">
+            <div>
+              <h3 class="text-sm font-bold text-rose-950 dark:text-cream-50 flex items-center gap-1.5">
+                <span>✉</span>
+                <span data-i18n="permanentGmailTitle">Permanent Login with Gmail</span>
+              </h3>
+              <p id="gmail-status-text" class="text-xs text-rose-700 dark:text-rose-300 mt-0.5" data-i18n="gmailSubtitle">
+                Save a permanent Gmail login on this device so you stay signed in automatically.
+              </p>
+            </div>
+
+            <form id="gmail-login-form" onsubmit="handlePermanentGmailLogin(event)" class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="gmail-address-input"
+                type="email"
+                required
+                placeholder="yourname@gmail.com"
+                class="flex-1 rounded-xl bg-white dark:bg-rose-950/70 border border-blush-200 dark:border-rose-700 focus:border-blush-500 px-3.5 py-2 text-sm text-rose-950 dark:text-cream-50 placeholder:text-rose-400 outline-none"
+              >
+              <button
+                type="submit"
+                class="rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-500 hover:to-blush-600 text-cream-50 font-semibold text-xs sm:text-sm px-4 py-2 shadow transition shrink-0"
+                data-i18n="savePermanentGmail"
+              >
+                Save Permanent Login
+              </button>
+              <button
+                id="clear-gmail-btn"
+                type="button"
+                onclick="clearPermanentGmail()"
+                class="hidden rounded-xl bg-blush-100 dark:bg-rose-900 text-blush-700 dark:text-blush-200 font-semibold text-xs sm:text-sm px-3.5 py-2 border border-blush-200 dark:border-rose-700 transition shrink-0"
+                data-i18n="signOutGmail"
+              >
+                Remove
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Complete Album & Creator Information Card (Created November 30, 2026 by Md. Ismail Hossain) -->
+        <div class="keepsake-lid-pattern gold-foil-border rounded-3xl p-4 sm:p-6 shadow-md space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-lg font-bold text-rose-950 dark:text-cream-50" data-i18n="albumCreatorInfoTitle">
+              Album &amp; Creator Details
+            </h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gold-400/20 text-gold-600 dark:text-gold-300 border border-gold-400/40">
+              Nov 30, 2026
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/60 p-3.5 border border-blush-200/70 dark:border-rose-800/70">
+              <p class="text-xs text-rose-600 dark:text-rose-300 font-medium" data-i18n="albumNameLabel">Album Title</p>
+              <p class="font-semibold text-rose-950 dark:text-cream-50 mt-0.5">ISMAIL &amp; ASA MONI — Romantic Keepsake Album</p>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/60 p-3.5 border border-blush-200/70 dark:border-rose-800/70">
+              <p class="text-xs text-rose-600 dark:text-rose-300 font-medium" data-i18n="createdByLabel">Created By</p>
+              <p class="font-semibold text-rose-950 dark:text-cream-50 mt-0.5">Md. Ismail Hossain (মোঃ ইসমাইল হোসেন)</p>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/60 p-3.5 border border-blush-200/70 dark:border-rose-800/70">
+              <p class="text-xs text-rose-600 dark:text-rose-300 font-medium" data-i18n="createdDateLabel">Created Date</p>
+              <p class="font-semibold text-rose-950 dark:text-cream-50 mt-0.5">November 30, 2026 (30 November 2026)</p>
+            </div>
+            <div class="rounded-2xl bg-white/85 dark:bg-rose-950/60 p-3.5 border border-blush-200/70 dark:border-rose-800/70">
+              <p class="text-xs text-rose-600 dark:text-rose-300 font-medium" data-i18n="editionNoteLabel">Keepsake Edition</p>
+              <p class="font-semibold text-rose-950 dark:text-cream-50 mt-0.5" data-i18n="editionNoteValue">Completed with love for Ismail &amp; Asa Moni</p>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-rose-800 dark:text-rose-200 leading-relaxed pt-1" data-i18n="creatorDedication">
+            This keepsake album and personal memory app for ISMAIL &amp; ASA MONI was thoughtfully completed on November 30, 2026 by Md. Ismail Hossain to preserve cherished photographs, videos, handwritten love notes, special dates, and custom profile memories in one place.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (4 Slots: Home, Album, Notes & Keepsakes, Profile) -->
+    <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-cream-50/95 dark:bg-[#1c0c13]/95 backdrop-blur-md border-t border-blush-200 dark:border-rose-800 px-1.5 py-1 shadow-lg" aria-label="Mobile navigation">
+      <div class="grid grid-cols-4 gap-1">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-semibold transition">
+          <span class="text-sm leading-none mb-0.5">🏡</span>
+          <span class="truncate max-w-full" data-i18n="tabHome">Home</span>
+        </button>
+        <button type="button" data-tab="album" onclick="switchTab('album')" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-semibold transition">
+          <span class="text-sm leading-none mb-0.5">📷</span>
+          <span class="truncate max-w-full" data-i18n="tabAlbum">Album</span>
+        </button>
+        <button type="button" data-tab="notes_keepsakes" onclick="switchTab('notes_keepsakes')" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-semibold transition">
+          <span class="text-sm leading-none mb-0.5">💌</span>
+          <span class="truncate max-w-full" data-i18n="tabNotesKeepsakesShort">Notes</span>
+        </button>
+        <button type="button" data-tab="profile" onclick="switchTab('profile')" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-semibold transition">
+          <span class="text-sm leading-none mb-0.5">👤</span>
+          <span class="truncate max-w-full" data-i18n="tabProfile">Profile</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN VIDEO PLAYER MODAL                                        -->
+  <!-- ===================================================================== -->
+  <div id="video-modal" class="hidden fullscreen-gallery-overlay bg-black flex flex-col justify-between select-none" onclick="closeVideoModal(event)">
+    <div class="flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent text-white z-10" onclick="event.stopPropagation()">
+      <span id="modal-video-title" class="text-xs sm:text-sm font-medium text-rose-100 truncate">Video</span>
+      <button
+        type="button"
+        onclick="closeVideoModal()"
+        class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-sm font-bold transition"
+        aria-label="Close full-screen video"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="flex-1 w-full h-full flex items-center justify-center bg-black overflow-hidden" onclick="event.stopPropagation()">
+      <video
+        id="modal-video-player"
+        src=""
+        controls
+        autoplay
+        playsinline
+        class="w-screen h-full max-w-none object-contain"
+      ></video>
+    </div>
+
+    <div class="px-4 py-3 bg-gradient-to-t from-black/85 to-transparent text-white text-center" onclick="event.stopPropagation()">
+      <p id="modal-video-caption" class="font-serif text-sm sm:text-base text-cream-50"></p>
+      <p id="modal-video-date" class="text-xs text-rose-200 mt-0.5"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TRUE FULL-SCREEN GALLERY LIGHTBOX MODAL (100vw x 100vh)               -->
+  <!-- ===================================================================== -->
+  <div id="photo-modal" class="hidden fullscreen-gallery-overlay bg-black flex flex-col justify-between select-none" onclick="closePhotoModal(event)">
+    <div class="flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 to-transparent text-white z-10" onclick="event.stopPropagation()">
+      <span id="modal-photo-counter" class="text-xs sm:text-sm font-medium text-rose-100">1 / 1</span>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="toggleFullscreenCaption()"
+          class="text-xs font-semibold bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full transition"
+        >
+          Caption
+        </button>
+        <button
+          type="button"
+          onclick="closePhotoModal()"
+          class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-sm font-bold transition"
+          aria-label="Close full-screen photo"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <div class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden" onclick="closePhotoModal(event)">
+      <button
+        type="button"
+        onclick="event.stopPropagation(); stepGalleryPhoto(-1)"
+        class="hidden sm:flex absolute left-4 z-10 w-11 h-11 rounded-full bg-black/50 hover:bg-black/75 text-white items-center justify-center text-lg border border-white/20 transition"
+        aria-label="Previous photo"
+      >
+        ‹
+      </button>
+
+      <img
+        id="modal-photo-img"
+        src=""
+        alt="Full screen memory"
+        onclick="event.stopPropagation()"
+        class="w-screen h-full max-w-none object-contain"
+      >
+
+      <button
+        type="button"
+        onclick="event.stopPropagation(); stepGalleryPhoto(1)"
+        class="hidden sm:flex absolute right-4 z-10 w-11 h-11 rounded-full bg-black/50 hover:bg-black/75 text-white items-center justify-center text-lg border border-white/20 transition"
+        aria-label="Next photo"
+      >
+        ›
+      </button>
+    </div>
+
+    <div id="modal-caption-bar" class="px-4 py-3.5 bg-gradient-to-t from-black/85 via-black/60 to-transparent text-white text-center" onclick="event.stopPropagation()">
+      <p id="modal-photo-caption" class="font-serif text-sm sm:text-base font-medium text-cream-50"></p>
+      <p id="modal-photo-date" class="text-xs text-rose-200 mt-0.5"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PWA INSTALL PROMPT & PHONE GUIDE MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="install-modal" class="hidden fixed inset-0 z-[75] bg-rose-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeInstallModal(event)">
+    <div class="bg-cream-50 dark:bg-rose-950 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-gold-300/70 space-y-4 text-rose-950 dark:text-cream-50" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-gold-600 dark:text-gold-300">PWA</span>
+          <h3 class="font-serif text-xl font-bold">Install ISMAIL &amp; ASA MONI</h3>
+        </div>
+        <button type="button" onclick="closeInstallModal()" class="text-rose-700 dark:text-rose-200 p-1.5 rounded-xl text-sm" aria-label="Close install modal">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-rose-800 dark:text-rose-200 leading-relaxed">
+        Add this app to your phone home screen. Your uploaded profile picture is used as the app icon.
+      </p>
+
+      <button
+        id="native-install-btn"
+        type="button"
+        onclick="triggerNativeInstall()"
+        class="hidden w-full rounded-xl bg-gradient-to-r from-blush-600 to-blush-700 text-cream-50 font-semibold py-2.5 px-4 shadow-md text-sm flex items-center justify-center gap-2 transition"
+      >
+        <span>📲</span>
+        <span>Install Now</span>
+      </button>
+
+      <div class="space-y-2.5 bg-white/90 dark:bg-rose-900/50 rounded-2xl p-3.5 border border-blush-200 dark:border-rose-800 text-xs sm:text-sm">
+        <div>
+          <p class="font-bold text-blush-700 dark:text-blush-300">Android (Chrome):</p>
+          <p class="text-rose-800 dark:text-rose-200 mt-0.5">Tap <strong>⋮</strong> &rarr; <strong>"Add to Home screen"</strong>.</p>
+        </div>
+        <div class="border-t border-blush-100 dark:border-rose-800 pt-2">
+          <p class="font-bold text-blush-700 dark:text-blush-300">iPhone (Safari):</p>
+          <p class="text-rose-800 dark:text-rose-200 mt-0.5">Tap <strong>Share</strong> &rarr; <strong>"Add to Home Screen"</strong>.</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeInstallModal()"
+        class="w-full rounded-xl bg-blush-100 dark:bg-rose-900 hover:bg-blush-200 text-blush-800 dark:text-cream-50 font-semibold py-2 text-sm transition"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC, TRANSLATIONS, PWA MANIFEST & STORAGE               -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEYS = {
+      PROFILE: 'ismail_asa_moni_profile_v2',
+      UNLOCKED: 'ismail_asa_moni_unlocked_v2',
+      AVATAR: 'ismail_asa_moni_avatar_v2',
+      PHOTOS: 'ismail_asa_moni_photos_v2',
+      VIDEOS: 'ismail_asa_moni_videos_v2',
+      NOTES: 'ismail_asa_moni_notes_v2',
+      ANNIVERSARY: 'ismail_asa_moni_anniversary_v2',
+      MEMORIES: 'ismail_asa_moni_memories_v2',
+      GOALS: 'ismail_asa_moni_goals_v2',
+      ACTIVE_TAB: 'ismail_asa_moni_active_tab_v2',
+      DARK_MODE: 'ismail_asa_moni_dark_mode_v2',
+      LANGUAGE: 'ismail_asa_moni_language_v2',
+      PERMANENT_GMAIL: 'ismail_asa_moni_gmail_v2',
+    };
+
+    const TRANSLATIONS = {
+      en: {
+        privateKeepsake: 'Private Keepsake Box',
+        installApp: 'Install App',
+        foreverTagline: 'Forever & Always',
+        unlockPrompt: 'Enter your name & birthday to unlock our keepsake box',
+        uploadProfileAppPic: 'Set Profile & App Picture',
+        yourName: 'Your Name',
+        dateOfBirth: 'Date of Birth',
+        openKeepsakeBox: 'Open Keepsake Box',
+        lock: 'Lock',
+        tabHome: 'Home',
+        tabAlbum: 'Album',
+        tabNotesKeepsakes: 'Notes & Keepsakes',
+        tabNotesKeepsakesShort: 'Notes',
+        tabProfile: 'Profile',
+        homeKeepsakeHub: 'ISMAIL & ASA MONI Hub',
+        homeHeroSubtitle: 'Everything for our memories, notes, dreams, and milestones in one place.',
+        statDays: 'Days Together',
+        statPhotos: 'Photos',
+        statVideos: 'Videos',
+        statNotes: 'Love Notes',
+        catDailyMoments: 'Daily Moments & Check-in',
+        catDailyDesc: 'How is today feeling for Ismail & Asa Moni? Pick a mood and drop a quick thought into your notes.',
+        catMilestones: 'Anniversary & Milestones',
+        milestoneHighlight: 'Every day together is a milestone worth keeping.',
+        catDreamsGoals: 'Shared Dreams & Goals',
+        catRemindersHub: 'Reminders & Quick Hub',
+        reminderOne: 'Keep photos & videos organized in the Album tab.',
+        reminderTwo: 'Switch theme, language, or Gmail login in Profile.',
+        goToMedia: 'Photos & Videos',
+        goToProfile: 'Profile & Settings',
+        openLink: 'Open',
+        manageLink: 'Manage',
+        photosSectionTitle: 'Add Photos with Captions',
+        photosSectionDesc: 'Compact photo cards in normal view; tap any photo for true full-screen gallery view.',
+        videosSectionTitle: 'Add Videos with Captions',
+        videosSectionDesc: 'Upload a video clip or paste a video link with a caption and watch full screen.',
+        chooseVideoFile: 'Video File (Optional)',
+        videoUrlLabel: 'Or Video Link (MP4 / WebM)',
+        videoCaptionLabel: 'Caption',
+        addVideo: 'Add',
+        choosePhoto: 'Choose Photo',
+        sweetCaption: 'Photo Caption',
+        addPhoto: 'Add',
+        notepadTitle: 'Love Notepad',
+        notepadSubtitle: 'Write sweet notes and promises for Ismail & Asa Moni.',
+        noteTitleLabel: 'Note Title',
+        noteBodyLabel: 'Message',
+        saveNote: 'Save Note',
+        togetherSince: 'Together Since',
+        specialDayCounter: 'Special Day Counter',
+        startDate: 'Start Date:',
+        daysLabel: 'Days',
+        monthsLabel: 'Months',
+        yearsLabel: 'Years',
+        loveLetterHeading: 'For Ismail & Asa Moni',
+        nextWish: 'Next Wish',
+        pinnedMemories: 'Pinned Memories',
+        pinnedSubtitle: 'Save favorite moments or quotes.',
+        pinMemory: '+ Pin',
+        profileSettingsTitle: 'Profile & Settings',
+        mainAppIdentity: 'Main App & Emblem',
+        originalPictureNote: 'Original keepsake emblem preserved.',
+        yourProfileLabel: 'Your Profile',
+        changeProfilePic: 'Change Profile Picture',
+        themeModeLabel: 'Day / Night Theme',
+        themeDesc: 'Switch smoothly between bright day and cozy night mode.',
+        languageLabel: 'Language / ভাষা / اللغة',
+        permanentGmailTitle: 'Permanent Login with Gmail',
+        gmailSubtitle: 'Save a permanent Gmail login on this device so you stay signed in automatically.',
+        savePermanentGmail: 'Save Permanent Login',
+        signOutGmail: 'Remove',
+        albumCreatorInfoTitle: 'Album & Creator Details',
+        albumNameLabel: 'Album Title',
+        createdByLabel: 'Created By',
+        createdDateLabel: 'Created Date',
+        editionNoteLabel: 'Keepsake Edition',
+        editionNoteValue: 'Completed with love for Ismail & Asa Moni',
+        creatorDedication: 'This keepsake album and personal memory app for ISMAIL & ASA MONI was thoughtfully completed on November 30, 2026 by Md. Ismail Hossain to preserve cherished photographs, videos, handwritten love notes, special dates, and custom profile memories in one place.',
+        wishes: [
+          '"In every season and every quiet moment, having you beside me makes life feel like a warm song. Here is to ISMAIL & ASA MONI—today, tomorrow, and always."',
+          '"May our days always be filled with gentle laughter, shared dreams, and a love that grows deeper with every passing day."',
+          '"No matter how busy the world gets, this keepsake box holds my favorite truth: my heart feels most at home with you."',
+        ],
+      },
+      bn: {
+        privateKeepsake: 'ব্যক্তিগত স্মৃতির বাক্স',
+        installApp: 'অ্যাপ ইনস্টল',
+        foreverTagline: 'চিরকাল ও সবসময়',
+        unlockPrompt: 'আমাদের স্মৃতির বাক্স খুলতে আপনার নাম ও জন্মতারিখ দিন',
+        uploadProfileAppPic: 'প্রোফাইল ও অ্যাপ ছবি সেট করুন',
+        yourName: 'আপনার নাম',
+        dateOfBirth: 'জন্মতারিখ',
+        openKeepsakeBox: 'স্মৃতির বাক্স খুলুন',
+        lock: 'লক',
+        tabHome: 'হোম',
+        tabAlbum: 'অ্যালবাম',
+        tabNotesKeepsakes: 'নোট ও স্মৃতিচিহ্ন',
+        tabNotesKeepsakesShort: 'নোটস',
+        tabProfile: 'প্রোফাইল',
+        homeKeepsakeHub: 'ইসমাইল ও আশা মণি হাব',
+        homeHeroSubtitle: 'আমাদের ছবি, ভিডিও, নোট, স্বপ্ন ও বিশেষ মুহূর্ত সব একসাথে।',
+        statDays: 'একসাথে দিন',
+        statPhotos: 'ছবি',
+        statVideos: 'ভিডিও',
+        statNotes: 'ভালোবাসার নোট',
+        catDailyMoments: 'দৈনন্দিন মুহূর্ত ও চেক-ইন',
+        catDailyDesc: 'আজকের অনুভূতি কেমন? একটি মুড বেছে নিন এবং নোটপ্যাডে যুক্ত করুন।',
+        catMilestones: 'বার্ষিকী ও মাইলফলক',
+        milestoneHighlight: 'একসাথে কাটানো প্রতিটি দিনই একটি মূল্যবান মাইলফলক।',
+        catDreamsGoals: 'ভাগাভাগি করা স্বপ্ন ও লক্ষ্য',
+        catRemindersHub: 'রিমাইন্ডার ও দ্রুত মেনু',
+        reminderOne: 'অ্যালবামে ছবি ও ভিডিও ক্যাপশনসহ গুছিয়ে রাখুন।',
+        reminderTwo: 'প্রোফাইল থেকে থিম, ভাষা বা জিমেইল লগইন বদলান।',
+        goToMedia: 'ছবি ও ভিডিও',
+        goToProfile: 'প্রোফাইল ও সেটিংস',
+        openLink: 'খুলুন',
+        manageLink: 'পরিচালনা',
+        photosSectionTitle: 'ক্যাপশনসহ ছবি যোগ করুন',
+        photosSectionDesc: 'সাধারণ ভিউতে ছোট কার্ড এবং ট্যাপ করলে ফুল স্ক্রিন গ্যালারি খুলবে।',
+        videosSectionTitle: 'ক্যাপশনসহ ভিডিও যোগ করুন',
+        videosSectionDesc: 'ভিডিও ফাইল বা ভিডিও লিংক ক্যাপশনসহ যুক্ত করুন এবং ফুল স্ক্রিনে দেখুন।',
+        chooseVideoFile: 'ভিডিও ফাইল (ঐচ্ছিক)',
+        videoUrlLabel: 'অথবা ভিডিও লিংক (MP4 / WebM)',
+        videoCaptionLabel: 'ক্যাপশন',
+        addVideo: 'যোগ',
+        choosePhoto: 'ছবি নির্বাচন করুন',
+        sweetCaption: 'ছবির ক্যাপশন',
+        addPhoto: 'যোগ',
+        notepadTitle: 'ভালোবাসার নোটপ্যাড',
+        notepadSubtitle: 'ইসমাইল ও আশা মণির জন্য মিষ্টি নোট ও প্রতিশ্রুতি লিখুন।',
+        noteTitleLabel: 'নোটের শিরোনাম',
+        noteBodyLabel: 'বার্তা',
+        saveNote: 'নোট সংরক্ষণ',
+        togetherSince: 'একসাথে শুরু',
+        specialDayCounter: 'বিশেষ দিনের কাউন্টার',
+        startDate: 'শুরুর তারিখ:',
+        daysLabel: 'দিন',
+        monthsLabel: 'মাস',
+        yearsLabel: 'বছর',
+        loveLetterHeading: 'ইসমাইল ও আশা মণির জন্য',
+        nextWish: 'পরবর্তী শুভেচ্ছা',
+        pinnedMemories: 'পিন করা স্মৃতি',
+        pinnedSubtitle: 'প্রিয় মুহূর্ত বা কথাগুলো জমিয়ে রাখুন।',
+        pinMemory: '+ পিন',
+        profileSettingsTitle: 'প্রোফাইল ও সেটিংস',
+        mainAppIdentity: 'মূল অ্যাপ ও প্রতীক',
+        originalPictureNote: 'মূল স্মৃতির প্রতীক ছবি সংরক্ষিত আছে।',
+        yourProfileLabel: 'আপনার প্রোফাইল',
+        changeProfilePic: 'প্রোফাইল ছবি পরিবর্তন',
+        themeModeLabel: 'দিন / রাত থিম',
+        themeDesc: 'দিন ও রাতের থিম সহজে পরিবর্তন করুন।',
+        languageLabel: 'ভাষা নির্বাচন',
+        permanentGmailTitle: 'জিমেইল দিয়ে স্থায়ী লগইন',
+        gmailSubtitle: 'এই ডিভাইসে স্থায়ী জিমেইল লগইন সংরক্ষণ করুন যাতে স্বয়ংক্রিয়ভাবে প্রবেশ করা যায়।',
+        savePermanentGmail: 'স্থায়ী লগইন সংরক্ষণ',
+        signOutGmail: 'সরান',
+        albumCreatorInfoTitle: 'অ্যালবাম ও নির্মাতার তথ্য',
+        albumNameLabel: 'অ্যালবামের নাম',
+        createdByLabel: 'তৈরি করেছেন',
+        createdDateLabel: 'তৈরির তারিখ',
+        editionNoteLabel: 'সংস্করণ',
+        editionNoteValue: 'ইসমাইল ও আশা মণির ভালোবাসায় পূর্ণাঙ্গ',
+        creatorDedication: 'ইসমাইল ও আশা মণির এই স্মৃতির অ্যালবাম এবং ব্যক্তিগত অ্যাপটি ৩০ নভেম্বর, ২০২৬ তারিখে মোঃ ইসমাইল হোসেন (Md. Ismail Hossain) কর্তৃক প্রিয় ছবি, ভিডিও, ভালোবাসার নোট, বিশেষ দিন এবং প্রোফাইল স্মৃতি সংরক্ষণের জন্য পরিপূর্ণভাবে তৈরি করা হয়েছে।',
+        wishes: [
+          '"প্রতিটি ঋতু ও প্রতিটি নীরব মুহূর্তে আপনার পাশে থাকা জীবনকে এক মধুর সুরের মতো করে তোলে। ইসমাইল ও আশা মণির জন্য আজ ও চিরকাল।"',
+          '"আমাদের প্রতিটি দিন কোমল হাসি, ভাগ করা স্বপ্ন আর গভীর ভালোবাসায় ভরে উঠুক।"',
+          '"পৃথিবী যতই ব্যস্ত হোক, এই স্মৃতির বাক্সে আমার সবচেয়ে প্রিয় সত্যটি লেখা আছে—আপনার সাথেই আমার মন সবচেয়ে শান্ত থাকে।"',
+        ],
+      },
+      ar: {
+        privateKeepsake: 'صندوق الذكريات الخاص',
+        installApp: 'تثبيت التطبيق',
+        foreverTagline: 'إلى الأبد ودائماً',
+        unlockPrompt: 'أدخل اسمك وتاريخ ميلادك لفتح صندوق الذكريات',
+        uploadProfileAppPic: 'تعيين صورة الملف والتطبيق',
+        yourName: 'اسمك',
+        dateOfBirth: 'تاريخ الميلاد',
+        openKeepsakeBox: 'فتح صندوق الذكريات',
+        lock: 'قفل',
+        tabHome: 'الرئيسية',
+        tabAlbum: 'الألبوم',
+        tabNotesKeepsakes: 'الملاحظات والذكريات',
+        tabNotesKeepsakesShort: 'الملاحظات',
+        tabProfile: 'الملف',
+        homeKeepsakeHub: 'مركز إسماعيل وآشا موني',
+        homeHeroSubtitle: 'كل ذكرياتنا وملاحظاتنا وأحلامنا ومناسباتنا في مكان واحد.',
+        statDays: 'أيام معاً',
+        statPhotos: 'الصور',
+        statVideos: 'الفيديوهات',
+        statNotes: 'الملاحظات',
+        catDailyMoments: 'لحظات اليوم وتفقد الحالة',
+        catDailyDesc: 'كيف يبدو يومكما؟ اختر شعوراً وأضف ملاحظة سريعة.',
+        catMilestones: 'الذكرى والمحطات المميزة',
+        milestoneHighlight: 'كل يوم معاً هو ذكرى تستحق الحفظ.',
+        catDreamsGoals: 'أحلام وأهداف مشتركة',
+        catRemindersHub: 'تذكيرات ووصول سريع',
+        reminderOne: 'احفظ الصور والفيديوهات مع التعليقات في الألبوم.',
+        reminderTwo: 'بدّل النمط أو اللغة أو حساب Gmail من الملف.',
+        goToMedia: 'الصور والفيديو',
+        goToProfile: 'الملف والإعدادات',
+        openLink: 'فتح',
+        manageLink: 'إدارة',
+        photosSectionTitle: 'إضافة صور مع تعليقات',
+        photosSectionDesc: 'بطاقات مصغرة في العرض العادي، واضغط لفتح المعرض بملء الشاشة.',
+        videosSectionTitle: 'إضافة فيديوهات مع تعليقات',
+        videosSectionDesc: 'ارفع مقطع فيديو أو أضف رابط فيديو مع تعليق وشاهده بملء الشاشة.',
+        chooseVideoFile: 'ملف فيديو (اختياري)',
+        videoUrlLabel: 'أو رابط فيديو (MP4 / WebM)',
+        videoCaptionLabel: 'تعليق',
+        addVideo: 'إضافة',
+        choosePhoto: 'اختر صورة',
+        sweetCaption: 'تعليق الصورة',
+        addPhoto: 'إضافة',
+        notepadTitle: 'مفكرة المحبة',
+        notepadSubtitle: 'اكتب رسائل ووعوداً جميلة لإسماعيل وآشا موني.',
+        noteTitleLabel: 'عنوان الملاحظة',
+        noteBodyLabel: 'الرسالة',
+        saveNote: 'حفظ الملاحظة',
+        togetherSince: 'معاً منذ',
+        specialDayCounter: 'عداد الأيام المميزة',
+        startDate: 'تاريخ البداية:',
+        daysLabel: 'أيام',
+        monthsLabel: 'أشهر',
+        yearsLabel: 'سنوات',
+        loveLetterHeading: 'إلى إسماعيل وآشا موني',
+        nextWish: 'أمنية أخرى',
+        pinnedMemories: 'ذكريات مثبتة',
+        pinnedSubtitle: 'احفظ أجمل اللحظات أو العبارات.',
+        pinMemory: '+ تثبيت',
+        profileSettingsTitle: 'الملف الشخصي والإعدادات',
+        mainAppIdentity: 'اسم التطبيق والشعار الأصلي',
+        originalPictureNote: 'الشعار الأصلي محفوظ بوضوح.',
+        yourProfileLabel: 'ملفك الشخصي',
+        changeProfilePic: 'تغيير صورة الملف الشخصي',
+        themeModeLabel: 'وضع النهار / الليل',
+        themeDesc: 'التبديل بين الوضع النهاري والليلي.',
+        languageLabel: 'اللغة',
+        permanentGmailTitle: 'تسجيل دخول دائم عبر Gmail',
+        gmailSubtitle: 'احفظ تسجيل دخول دائم بحساب Gmail على هذا الجهاز للدخول تلقائياً.',
+        savePermanentGmail: 'حفظ الدخول الدائم',
+        signOutGmail: 'إزالة',
+        albumCreatorInfoTitle: 'معلومات الألبوم والمنشئ',
+        albumNameLabel: 'اسم الألبوم',
+        createdByLabel: 'أنشئ بواسطة',
+        createdDateLabel: 'تاريخ الإنشاء',
+        editionNoteLabel: 'إصدار الذكريات',
+        editionNoteValue: 'اكتمل بمحبة لإسماعيل وآشا موني',
+        creatorDedication: 'تم إكمال ألبوم الذكريات هذا وتطبيق الذكريات الخاص بإسماعيل وآشا موني بتاريخ ٣٠ نوفمبر ٢٠٢٦ بواسطة الأستاذ محمد إسماعيل حسين (Md. Ismail Hossain) لحفظ الصور العزيزة والفيديوهات والرسائل والتواريخ الخاصة.',
+        wishes: [
+          '"في كل فصل وفي كل لحظة هادئة، وجودك بجانبي يجعل الحياة لحناً دافئاً. لإسماعيل وآشا موني اليوم ودائماً."',
+          '"عسى أن تبقى أيامنا عامرة بالابتسامات والأحلام المشتركة والمحبة الصادقة."',
+          '"مهما انشغلت الدنيا، يبقى قلبي مطمئناً بقربك."',
+        ],
+      },
+    };
+
+    let currentLang = 'en';
+    let wishIndex = 0;
+    let galleryPhotoIndex = 0;
+    let deferredInstallPrompt = null;
+    let toastTimeout = null;
+    const sessionVideoBlobUrls = {};
+
+    /**
+     * Generates the default romantic SVG emblem/icon for ISMAIL & ASA MONI.
+     */
+    function getDefaultAppIcon() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e11d48"/>
+              <stop offset="100%" stop-color="#881337"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+          <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#fcd34d" stroke-width="8" stroke-opacity="0.8"/>
+          <path d="M256 388 C256 388 120 296 120 194 C120 144 158 108 204 108 C232 108 248 124 256 140 C264 124 280 108 308 108 C354 108 392 144 392 194 C392 296 256 388 256 388 Z" fill="#fff1f2"/>
+          <text x="256" y="446" text-anchor="middle" fill="#fde68a" font-family="Georgia, serif" font-size="27" font-weight="bold">ISMAIL &amp; ASA MONI</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function getActiveProfilePicture() {
+      return readStorage(STORAGE_KEYS.AVATAR, null) || getDefaultAppIcon();
+    }
+
+    /**
+     * Dynamically updates the PWA manifest using the active app/profile icon.
+     */
+    function setupDynamicManifest(iconUrl = getDefaultAppIcon()) {
+      try {
+        const appleIconEl = document.getElementById('dynamic-apple-icon');
+        if (appleIconEl) appleIconEl.href = iconUrl;
+
+        const manifestObj = {
+          name: 'ISMAIL & ASA MONI',
+          short_name: 'ISMAIL & ASA MONI',
+          description: 'Romantic keepsake PWA created by Md. Ismail Hossain on November 30, 2026.',
+          start_url: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#fffdf9',
+          theme_color: '#be123c',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          ],
+        };
+
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        const manifestLink = document.getElementById('dynamic-manifest-link');
+        if (manifestLink) {
+          manifestLink.setAttribute('href', manifestUrl);
+        }
+      } catch (err) {
+        console.warn('Manifest update skipped:', err);
+      }
+    }
+
+    /**
+     * Preserves original main emblem while updating custom profile picture everywhere.
+     */
+    function applyProfilePictureEverywhere(dataUrl) {
+      const originalSrc = getDefaultAppIcon();
+      const customSrc = dataUrl || originalSrc;
+
+      ['cover-profile-preview', 'header-profile-pic', 'settings-profile-pic'].forEach((id) => {
+        const img = document.getElementById(id);
+        if (img) img.src = customSrc;
+      });
+
+      ['original-main-picture', 'home-main-emblem'].forEach((id) => {
+        const img = document.getElementById(id);
+        if (img) img.src = originalSrc;
+      });
+
+      setupDynamicManifest(customSrc);
+    }
+
+    /**
+     * Compresses uploaded images into compact data URLs.
+     */
+    function compressImageFile(file, maxDimension = 800, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read error'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Image load error'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDimension || height > maxDimension) {
+              if (width > height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleProfilePictureUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 512, 0.82);
+        writeStorage(STORAGE_KEYS.AVATAR, dataUrl);
+        applyProfilePictureEverywhere(dataUrl);
+        showToast('Profile & app picture updated!', '📷');
+      } catch (err) {
+        showToast('Could not load selected picture.', '⚠');
+      }
+      event.target.value = '';
+    }
+
+    /**
+     * Registers a lightweight service worker when served over HTTPS or localhost.
+     */
+    function setupServiceWorker() {
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'ismail-asa-moni-v2';
+          self.addEventListener('install', (e) => {
+            self.skipWaiting();
+            e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./']).catch(() => {})));
+          });
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request).catch(() => cached)));
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      document.getElementById('native-install-btn')?.classList.remove('hidden');
+    });
+
+    async function triggerNativeInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('native-install-btn')?.classList.add('hidden');
+      closeInstallModal();
+    }
+
+    function openInstallModal() {
+      document.getElementById('install-modal')?.classList.remove('hidden');
+    }
+
+    function closeInstallModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('install-modal')?.classList.add('hidden');
+    }
+
+    /**
+     * Day / Night Theme toggle.
+     */
+    function applyDarkMode(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#1c0c13' : '#be123c');
+
+      const headerIcon = document.getElementById('header-theme-icon');
+      const settingsIcon = document.getElementById('settings-theme-icon');
+      const settingsText = document.getElementById('settings-theme-text');
+
+      if (headerIcon) headerIcon.textContent = isDark ? '☀️' : '🌙';
+      if (settingsIcon) settingsIcon.textContent = isDark ? '☀️' : '🌙';
+      if (settingsText) {
+        if (currentLang === 'bn') {
+          settingsText.textContent = isDark ? 'ডে মোড' : 'নাইট মোড';
+        } else if (currentLang === 'ar') {
+          settingsText.textContent = isDark ? 'وضع النهار' : 'الوضع الليلي';
+        } else {
+          settingsText.textContent = isDark ? 'Day Mode' : 'Night Mode';
+        }
+      }
+    }
+
+    function toggleDarkMode() {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      writeStorage(STORAGE_KEYS.DARK_MODE, nextDark);
+      applyDarkMode(nextDark);
+      showToast(nextDark ? 'Night mode enabled' : 'Day mode enabled', nextDark ? '🌙' : '☀️');
+    }
+
+    /**
+     * Language Switcher supporting English ('en'), Bangla ('bn'), and Arabic ('ar' with RTL).
+     */
+    function setLanguage(lang) {
+      const validLangs = ['en', 'bn', 'ar'];
+      currentLang = validLangs.includes(lang) ? lang : 'en';
+      writeStorage(STORAGE_KEYS.LANGUAGE, currentLang);
+
+      const isRtl = currentLang === 'ar';
+      document.documentElement.setAttribute('lang', currentLang);
+      document.documentElement.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+      document.body.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+        const active = btn.getAttribute('data-lang-btn') === currentLang;
+        btn.classList.toggle('bg-blush-600', active);
+        btn.classList.toggle('text-cream-50', active);
+        btn.classList.toggle('border-blush-600', active);
+        btn.classList.toggle('bg-white/80', !active);
+        btn.classList.toggle('dark:bg-rose-900/50', !active);
+        btn.classList.toggle('text-rose-900', !active);
+        btn.classList.toggle('dark:text-rose-100', !active);
+        btn.classList.toggle('border-blush-200', !active);
+        btn.classList.toggle('dark:border-rose-700', !active);
+      });
+
+      const wishEl = document.getElementById('love-wish-text');
+      if (wishEl && dict.wishes && dict.wishes.length) {
+        wishIndex = wishIndex % dict.wishes.length;
+        wishEl.textContent = dict.wishes[wishIndex];
+      }
+
+      applyDarkMode(document.documentElement.classList.contains('dark'));
+      renderGmailStatus();
+    }
+
+    /**
+     * Permanent Gmail login persistence.
+     */
+    function handlePermanentGmailLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('gmail-address-input');
+      const email = (input?.value || '').trim();
+      if (!email) return;
+
+      writeStorage(STORAGE_KEYS.PERMANENT_GMAIL, email);
+      renderGmailStatus();
+      showToast(`Permanent login saved: ${email}`, '✉');
+    }
+
+    function clearPermanentGmail() {
+      localStorage.removeItem(STORAGE_KEYS.PERMANENT_GMAIL);
+      const input = document.getElementById('gmail-address-input');
+      if (input) input.value = '';
+      renderGmailStatus();
+      showToast('Permanent Gmail login removed.', '✉');
+    }
+
+    function renderGmailStatus() {
+      const savedEmail = readStorage(STORAGE_KEYS.PERMANENT_GMAIL, null);
+      const statusEl = document.getElementById('gmail-status-text');
+      const clearBtn = document.getElementById('clear-gmail-btn');
+      const input = document.getElementById('gmail-address-input');
+
+      if (savedEmail) {
+        if (input && !input.value) input.value = savedEmail;
+        if (clearBtn) clearBtn.classList.remove('hidden');
+        if (statusEl) {
+          if (currentLang === 'bn') {
+            statusEl.textContent = `স্থায়ীভাবে যুক্ত আছে: ${savedEmail}`;
+          } else if (currentLang === 'ar') {
+            statusEl.textContent = `تم حفظ الدخول الدائم: ${savedEmail}`;
+          } else {
+            statusEl.textContent = `Permanently signed in with: ${savedEmail}`;
+          }
+        }
+      } else {
+        if (clearBtn) clearBtn.classList.add('hidden');
+        if (statusEl) {
+          const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+          statusEl.textContent = dict.gmailSubtitle;
+        }
+      }
+    }
+
+    /**
+     * Toast notifications.
+     */
+    function showToast(message, icon = '♥') {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      const iconEl = document.getElementById('toast-icon');
+      if (!banner || !msgEl || !iconEl) return;
+
+      msgEl.textContent = message;
+      iconEl.textContent = icon;
+      banner.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 3000);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toast-banner');
+      if (!banner) return;
+      banner.classList.remove('opacity-100', 'translate-y-0');
+      banner.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+    }
+
+    function initFloatingHearts() {
+      const container = document.getElementById('floating-hearts-layer');
+      if (!container) return;
+      const symbols = ['♥', '♡', '✦'];
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('span');
+        el.textContent = symbols[i % symbols.length];
+        el.className = 'absolute text-blush-400/30 select-none animate-float-heart';
+        el.style.left = `${Math.round((i / 12) * 92 + 3)}%`;
+        el.style.fontSize = `${13 + (i % 3) * 4}px`;
+        el.style.animationDuration = `${10 + (i % 5) * 2}s`;
+        el.style.animationDelay = `${-(i * 1.5)}s`;
+        container.appendChild(el);
+      }
+    }
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        showToast('Storage limit reached.', '⚠');
+      }
+    }
+
+    function seedDefaults() {
+      if (!localStorage.getItem(STORAGE_KEYS.MEMORIES)) {
+        writeStorage(STORAGE_KEYS.MEMORIES, [
+          { id: 'm-1', text: 'Created & completed on November 30, 2026 by Md. Ismail Hossain for ISMAIL & ASA MONI.', date: 'Nov 30, 2026' },
+        ]);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.NOTES)) {
+        writeStorage(STORAGE_KEYS.NOTES, [
+          {
+            id: 'n-1',
+            title: 'ISMAIL & ASA MONI Keepsake Note',
+            body: 'A sweet place for our daily notes, memories, and love.',
+            createdAt: 'Nov 30, 2026',
+          },
+        ]);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.GOALS)) {
+        writeStorage(STORAGE_KEYS.GOALS, [
+          { id: 'g-1', text: 'Build a warm home filled with laughter & care', done: false },
+          { id: 'g-2', text: 'Plan a memorable trip together for Ismail & Asa Moni', done: false },
+        ]);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.VIDEOS)) {
+        writeStorage(STORAGE_KEYS.VIDEOS, []);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.ANNIVERSARY)) {
+        writeStorage(STORAGE_KEYS.ANNIVERSARY, '2026-11-30');
+      }
+    }
+
+    /**
+     * Cover unlock handler.
+     */
+    function handleUnlockBox(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('visitor-name');
+      const dobInput = document.getElementById('visitor-dob');
+      const feedback = document.getElementById('cover-feedback');
+
+      const name = (nameInput?.value || '').trim();
+      const dob = (dobInput?.value || '').trim();
+
+      if (!name || !dob) {
+        if (feedback) {
+          feedback.textContent = 'Please enter your name and date of birth.';
+          feedback.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const profile = { name, dob, formattedDob: formatDob(dob) };
+      writeStorage(STORAGE_KEYS.PROFILE, profile);
+      writeStorage(STORAGE_KEYS.UNLOCKED, true);
+      if (feedback) feedback.classList.add('hidden');
+      enterAppShell(profile);
+      showToast(`Welcome, ${name}!`, '♥');
+    }
+
+    function formatDob(isoDate) {
+      try {
+        const [y, m, d] = isoDate.split('-').map(Number);
+        return new Date(y, (m || 1) - 1, d || 1).toLocaleDateString(undefined, {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+        });
+      } catch (err) {
+        return isoDate;
+      }
+    }
+
+    function enterAppShell(profile) {
+      document.getElementById('cover-screen')?.classList.add('hidden');
+      document.getElementById('app-shell')?.classList.remove('hidden');
+
+      const badge = document.getElementById('welcome-badge');
+      const summary = document.getElementById('profile-summary-text');
+      const homeGreeting = document.getElementById('home-greeting-title');
+      if (badge && profile) {
+        badge.textContent = `${profile.name} • ${profile.formattedDob}`;
+      }
+      if (summary && profile) {
+        summary.textContent = `${profile.name} (${profile.formattedDob})`;
+      }
+      if (homeGreeting && profile) {
+        homeGreeting.textContent = `${profile.name} & ISMAIL + ASA MONI`;
+      }
+
+      const savedTab = readStorage(STORAGE_KEYS.ACTIVE_TAB, 'home');
+      switchTab(savedTab);
+      renderHomeHub();
+      renderAlbum();
+      renderVideos();
+      renderNotes();
+      renderKeepsakes();
+      renderGmailStatus();
+    }
+
+    function lockBox() {
+      writeStorage(STORAGE_KEYS.UNLOCKED, false);
+      document.getElementById('app-shell')?.classList.add('hidden');
+      document.getElementById('cover-screen')?.classList.remove('hidden');
+      showToast('Keepsake box locked.', '🔒');
+    }
+
+    /**
+     * 4-Tab navigation switcher (Home, Album, Notes & Keepsakes, Profile).
+     */
+    function switchTab(tabName) {
+      const validTabs = ['home', 'album', 'notes_keepsakes', 'profile'];
+      const target = validTabs.includes(tabName) ? tabName : 'home';
+      writeStorage(STORAGE_KEYS.ACTIVE_TAB, target);
+
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+      });
+
+      const activeClasses = ['bg-gradient-to-r', 'from-blush-600', 'to-blush-700', 'text-cream-50', 'shadow'];
+      const inactiveClasses = ['text-rose-800', 'dark:text-rose-200', 'hover:bg-white/70', 'dark:hover:bg-rose-800/60'];
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-tab') === target;
+        btn.classList.remove(...activeClasses, ...inactiveClasses);
+        if (isSelected) {
+          btn.classList.add(...activeClasses);
+        } else {
+          btn.classList.add(...inactiveClasses);
+        }
+      });
+
+      document.querySelectorAll('.mobile-tab-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-tab') === target;
+        btn.classList.toggle('bg-blush-600', isSelected);
+        btn.classList.toggle('text-cream-50', isSelected);
+        btn.classList.toggle('shadow-sm', isSelected);
+        btn.classList.toggle('text-rose-800', !isSelected);
+        btn.classList.toggle('dark:text-rose-200', !isSelected);
+      });
+
+      if (target === 'home') {
+        renderHomeHub();
+      }
+    }
+
+    /**
+     * Homepage Hub rendering: stats, quick check-ins, milestones, and shared dreams/goals.
+     */
+    function renderHomeHub() {
+      const photos = readStorage(STORAGE_KEYS.PHOTOS, []);
+      const videos = readStorage(STORAGE_KEYS.VIDEOS, []);
+      const notes = readStorage(STORAGE_KEYS.NOTES, []);
+      const savedDate = readStorage(STORAGE_KEYS.ANNIVERSARY, '2026-11-30');
+      const [y, m, d] = savedDate.split('-').map(Number);
+      const start = new Date(y, (m || 1) - 1, d || 1);
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.max(0, Math.floor((todayMid - start) / (1000 * 60 * 60 * 24)));
+
+      const daysEl = document.getElementById('stat-days-together');
+      const photosEl = document.getElementById('stat-photos-count');
+      const videosEl = document.getElementById('stat-videos-count');
+      const notesEl = document.getElementById('stat-notes-count');
+      const milestoneEl = document.getElementById('home-milestone-summary');
+
+      if (daysEl) daysEl.textContent = diffDays.toLocaleString();
+      if (photosEl) photosEl.textContent = photos.length.toLocaleString();
+      if (videosEl) videosEl.textContent = videos.length.toLocaleString();
+      if (notesEl) notesEl.textContent = notes.length.toLocaleString();
+      if (milestoneEl) {
+        milestoneEl.textContent = `Start date: ${savedDate} • ${diffDays} days together • Created Nov 30, 2026 by Md. Ismail Hossain.`;
+      }
+
+      renderGoals();
+    }
+
+    function quickMoodCheckin(moodLabel) {
+      const notes = readStorage(STORAGE_KEYS.NOTES, []);
+      notes.unshift({
+        id: 'n-' + Date.now(),
+        title: `Mood Check-in: ${moodLabel}`,
+        body: `Checked in from Home for ISMAIL & ASA MONI (${moodLabel}).`,
+        createdAt: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
+      });
+      writeStorage(STORAGE_KEYS.NOTES, notes);
+      renderNotes();
+      renderHomeHub();
+      showToast(`Saved "${moodLabel}" check-in to Love Notepad!`, '💌');
+    }
+
+    function handleAddGoal(event) {
+      event.preventDefault();
+      const input = document.getElementById('home-goal-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+
+      const goals = readStorage(STORAGE_KEYS.GOALS, []);
+      goals.unshift({ id: 'g-' + Date.now(), text, done: false });
+      writeStorage(STORAGE_KEYS.GOALS, goals);
+      input.value = '';
+      renderGoals();
+      showToast('Dream or goal added!', '🌟');
+    }
+
+    function toggleGoal(goalId) {
+      const goals = readStorage(STORAGE_KEYS.GOALS, []).map((g) =>
+        g.id === goalId ? { ...g, done: !g.done } : g
+      );
+      writeStorage(STORAGE_KEYS.GOALS, goals);
+      renderGoals();
+    }
+
+    function deleteGoal(goalId) {
+      const goals = readStorage(STORAGE_KEYS.GOALS, []).filter((g) => g.id !== goalId);
+      writeStorage(STORAGE_KEYS.GOALS, goals);
+      renderGoals();
+    }
+
+    function renderGoals() {
+      const list = document.getElementById('home-goals-list');
+      if (!list) return;
+      const goals = readStorage(STORAGE_KEYS.GOALS, []);
+
+      if (!goals.length) {
+        list.innerHTML = `<li class="text-xs text-rose-600 dark:text-rose-300 italic">No dreams added yet.</li>`;
+        return;
+      }
+
+      list.innerHTML = goals.map((g) => `
+        <li class="flex items-center justify-between gap-2 rounded-xl bg-cream-50 dark:bg-rose-900/40 px-3 py-1.5 border border-gold-300/40 text-xs sm:text-sm">
+          <button type="button" onclick="toggleGoal('${escapeAttr(g.id)}')" class="flex items-center gap-2 text-left flex-1 min-w-0">
+            <span>${g.done ? '☑' : '☐'}</span>
+            <span class="truncate ${g.done ? 'line-through opacity-60' : ''}">${escapeHtml(g.text)}</span>
+          </button>
+          <button type="button" onclick="deleteGoal('${escapeAttr(g.id)}')" class="text-xs text-rose-500 hover:text-rose-700 px-1">✕</button>
+        </li>
+      `).join('');
+    }
+
+    /**
+     * Album Photos with Captions: compact normal grid + true full-screen gallery lightbox.
+     */
+    async function handleAddPhoto(event) {
+      event.preventDefault();
+      const fileInput = document.getElementById('photo-file-input');
+      const captionInput = document.getElementById('photo-caption-input');
+      const file = fileInput?.files?.[0];
+      const caption = (captionInput?.value || '').trim();
+      if (!file || !caption) return;
+
+      try {
+        const dataUrl = await compressImageFile(file, 900, 0.8);
+        const photos = readStorage(STORAGE_KEYS.PHOTOS, []);
+        photos.unshift({
+          id: 'p-' + Date.now(),
+          src: dataUrl,
+          caption,
+          date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
+        });
+        writeStorage(STORAGE_KEYS.PHOTOS, photos);
+        renderAlbum();
+        fileInput.value = '';
+        captionInput.value = '';
+        showToast('Photo added with caption!', '📷');
+      } catch (err) {
+        showToast('Unable to add photo.', '⚠');
+      }
+    }
+
+    function deletePhoto(photoId) {
+      const photos = readStorage(STORAGE_KEYS.PHOTOS, []).filter((p) => p.id !== photoId);
+      writeStorage(STORAGE_KEYS.PHOTOS, photos);
+      renderAlbum();
+      showToast('Photo removed.', '🗑');
+    }
+
+    function openFullScreenGallery(index = 0) {
+      const photos = readStorage(STORAGE_KEYS.PHOTOS, []);
+      if (!photos.length) return;
+      galleryPhotoIndex = Math.max(0, Math.min(index, photos.length - 1));
+      updateFullscreenGalleryView();
+      document.getElementById('photo-modal')?.classList.remove('hidden');
+    }
+
+    function stepGalleryPhoto(delta) {
+      const photos = readStorage(STORAGE_KEYS.PHOTOS, []);
+      if (!photos.length) return;
+      galleryPhotoIndex = (galleryPhotoIndex + delta + photos.length) % photos.length;
+      updateFullscreenGalleryView();
+    }
+
+    function updateFullscreenGalleryView() {
+      const photos = readStorage(STORAGE_KEYS.PHOTOS, []);
+      const photo = photos[galleryPhotoIndex];
+      if (!photo) return;
+
+      const imgEl = document.getElementById('modal-photo-img');
+      const capEl = document.getElementById('modal-photo-caption');
+      const dateEl = document.getElementById('modal-photo-date');
+      const counterEl = document.getElementById('modal-photo-counter');
+
+      if (imgEl) imgEl.src = photo.src;
+      if (capEl) capEl.textContent = photo.caption;
+      if (dateEl) dateEl.textContent = photo.date;
+      if (counterEl) counterEl.textContent = `${galleryPhotoIndex + 1} / ${photos.length}`;
+    }
+
+    function toggleFullscreenCaption() {
+      document.getElementById('modal-caption-bar')?.classList.toggle('hidden');
+    }
+
+    function closePhotoModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('photo-modal')?.classList.add('hidden');
+    }
+
+    function renderAlbum() {
+      const grid = document.getElementById('album-grid');
+      const pill = document.getElementById('album-count-pill');
+      if (!grid) return;
+
+      const photos = readStorage(STORAGE_KEYS.PHOTOS, []);
+      if (pill) {
+        pill.textContent = `${photos.length} ${photos.length === 1 ? 'Photo' : 'Photos'}`;
+      }
+      renderHomeHub();
+
+      if (photos.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-white/80 dark:bg-rose-950/60 border border-dashed border-blush-300 dark:border-rose-700 p-5 text-center">
+            <p class="text-2xl mb-1">🌷</p>
+            <p class="font-serif text-sm sm:text-base font-semibold text-rose-950 dark:text-cream-50">No photos in the album yet</p>
+            <p class="text-xs text-rose-700 dark:text-rose-300 mt-0.5">Add a picture with caption above to see compact gallery cards.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = photos.map((photo, idx) => `
+        <article class="rounded-xl bg-white dark:bg-rose-950/75 border border-blush-200/90 dark:border-rose-800 overflow-hidden shadow-sm flex flex-col">
+          <button
+            type="button"
+            onclick="openFullScreenGallery(${idx})"
+            class="relative aspect-square w-full bg-blush-50 dark:bg-rose-900 overflow-hidden block cursor-pointer"
+            title="Open full screen"
+          >
+            <img
+              src="${photo.src}"
+              alt="${escapeAttr(photo.caption)}"
+              onerror="this.onerror=null;this.src='https://placehold.co/300x300/ffe4e6/be123c?text=Photo';"
+              class="w-full h-full object-cover hover:scale-105 transition duration-200"
+            >
+          </button>
+          <div class="p-2 flex flex-col justify-between gap-1 flex-1">
+            <p class="text-xs font-medium text-rose-950 dark:text-cream-50 truncate">${escapeHtml(photo.caption)}</p>
+            <div class="flex items-center justify-between text-[11px] text-rose-500">
+              <button type="button" onclick="openFullScreenGallery(${idx})" class="text-blush-700 dark:text-blush-300 font-semibold hover:underline">Full</button>
+              <button type="button" onclick="deletePhoto('${escapeAttr(photo.id)}')" class="hover:text-rose-700">✕</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /**
+     * Album Videos with Captions: upload video file or paste video URL, compact cards, full-screen playback.
+     */
+    function handleAddVideo(event) {
+      event.preventDefault();
+      const fileInput = document.getElementById('video-file-input');
+      const urlInput = document.getElementById('video-url-input');
+      const captionInput = document.getElementById('video-caption-input');
+
+      const file = fileInput?.files?.[0];
+      const urlVal = (urlInput?.value || '').trim();
+      const caption = (captionInput?.value || '').trim();
+
+      if (!caption) return;
+      if (!file && !urlVal) {
+        showToast('Please choose a video file or enter a video URL.', '⚠');
+        return;
+      }
+
+      const id = 'v-' + Date.now();
+      let sourceUrl = urlVal;
+      let isLocalBlob = false;
+
+      if (file) {
+        try {
+          sourceUrl = URL.createObjectURL(file);
+          sessionVideoBlobUrls[id] = sourceUrl;
+          isLocalBlob = true;
+        } catch (err) {
+          showToast('Could not read video file.', '⚠');
+          return;
+        }
+      }
+
+      const videos = readStorage(STORAGE_KEYS.VIDEOS, []);
+      videos.unshift({
+        id,
+        src: isLocalBlob ? '' : sourceUrl,
+        isLocalBlob,
+        caption,
+        date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
+      });
+
+      writeStorage(STORAGE_KEYS.VIDEOS, videos);
+      renderVideos();
+      fileInput.value = '';
+      if (urlInput) urlInput.value = '';
+      captionInput.value = '';
+      showToast('Video added with caption!', '🎬');
+    }
+
+    function getPlayableVideoSrc(video) {
+      if (sessionVideoBlobUrls[video.id]) return sessionVideoBlobUrls[video.id];
+      return video.src || '';
+    }
+
+    function openFullScreenVideo(videoId) {
+      const videos = readStorage(STORAGE_KEYS.VIDEOS, []);
+      const video = videos.find((v) => v.id === videoId);
+      if (!video) return;
+
+      const playableSrc = getPlayableVideoSrc(video);
+      if (!playableSrc) {
+        showToast('Local video file expired after reload; please re-select or use a link.', '⚠');
+        return;
+      }
+
+      const player = document.getElementById('modal-video-player');
+      const titleEl = document.getElementById('modal-video-title');
+      const capEl = document.getElementById('modal-video-caption');
+      const dateEl = document.getElementById('modal-video-date');
+
+      if (player) {
+        player.src = playableSrc;
+        player.play().catch(() => {});
+      }
+      if (titleEl) titleEl.textContent = video.caption;
+      if (capEl) capEl.textContent = video.caption;
+      if (dateEl) dateEl.textContent = video.date;
+
+      document.getElementById('video-modal')?.classList.remove('hidden');
+    }
+
+    function closeVideoModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const player = document.getElementById('modal-video-player');
+      if (player) {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+      }
+      document.getElementById('video-modal')?.classList.add('hidden');
+    }
+
+    function deleteVideo(videoId) {
+      if (sessionVideoBlobUrls[videoId]) {
+        URL.revokeObjectURL(sessionVideoBlobUrls[videoId]);
+        delete sessionVideoBlobUrls[videoId];
+      }
+      const videos = readStorage(STORAGE_KEYS.VIDEOS, []).filter((v) => v.id !== videoId);
+      writeStorage(STORAGE_KEYS.VIDEOS, videos);
+      renderVideos();
+      showToast('Video removed.', '🗑');
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById('video-grid');
+      const pill = document.getElementById('video-count-pill');
+      if (!grid) return;
+
+      const videos = readStorage(STORAGE_KEYS.VIDEOS, []);
+      if (pill) {
+        pill.textContent = `${videos.length} ${videos.length === 1 ? 'Video' : 'Videos'}`;
+      }
+      renderHomeHub();
+
+      if (!videos.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-white/80 dark:bg-rose-950/60 border border-dashed border-gold-300 dark:border-rose-700 p-5 text-center">
+            <p class="text-2xl mb-1">🎬</p>
+            <p class="font-serif text-sm sm:text-base font-semibold text-rose-950 dark:text-cream-50">No videos added yet</p>
+            <p class="text-xs text-rose-700 dark:text-rose-300 mt-0.5">Add a video file or video link with a caption above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = videos.map((video) => {
+        const playable = getPlayableVideoSrc(video);
+        return `
+          <article class="rounded-xl bg-white dark:bg-rose-950/75 border border-blush-200/90 dark:border-rose-800 overflow-hidden shadow-sm flex flex-col">
+            <button
+              type="button"
+              onclick="openFullScreenVideo('${escapeAttr(video.id)}')"
+              class="relative aspect-video w-full bg-rose-950 text-cream-50 flex flex-col items-center justify-center p-2 cursor-pointer"
+              title="Play full screen"
+            >
+              <span class="w-9 h-9 rounded-full bg-blush-600/90 text-white flex items-center justify-center text-sm shadow">▶</span>
+              <span class="text-[10px] text-rose-200 mt-1">${playable ? 'Tap Full Screen' : 'Re-select File'}</span>
+            </button>
+            <div class="p-2 flex flex-col justify-between gap-1 flex-1">
+              <p class="text-xs font-medium text-rose-950 dark:text-cream-50 truncate">${escapeHtml(video.caption)}</p>
+              <div class="flex items-center justify-between text-[11px] text-rose-500">
+                <button type="button" onclick="openFullScreenVideo('${escapeAttr(video.id)}')" class="text-gold-600 dark:text-gold-300 font-semibold hover:underline">Play</button>
+                <button type="button" onclick="deleteVideo('${escapeAttr(video.id)}')" class="hover:text-rose-700">✕</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Love Notepad & Keepsakes handlers.
+     */
+    function handleAddNote(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById('note-title-input');
+      const bodyInput = document.getElementById('note-body-input');
+      const title = (titleInput?.value || '').trim();
+      const body = (bodyInput?.value || '').trim();
+      if (!title || !body) return;
+
+      const notes = readStorage(STORAGE_KEYS.NOTES, []);
+      notes.unshift({
+        id: 'n-' + Date.now(),
+        title,
+        body,
+        createdAt: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
+      });
+      writeStorage(STORAGE_KEYS.NOTES, notes);
+      renderNotes();
+      titleInput.value = '';
+      bodyInput.value = '';
+      showToast('Note saved!', '💌');
+    }
+
+    function deleteNote(noteId) {
+      const notes = readStorage(STORAGE_KEYS.NOTES, []).filter((n) => n.id !== noteId);
+      writeStorage(STORAGE_KEYS.NOTES, notes);
+      renderNotes();
+      showToast('Note deleted.', '🗑');
+    }
+
+    function renderNotes() {
+      const list = document.getElementById('notes-list');
+      const pill = document.getElementById('notes-count-pill');
+      if (!list) return;
+
+      const notes = readStorage(STORAGE_KEYS.NOTES, []);
+      if (pill) {
+        pill.textContent = `${notes.length} ${notes.length === 1 ? 'Note' : 'Notes'}`;
+      }
+      renderHomeHub();
+
+      if (!notes.length) {
+        list.innerHTML = `<p class="text-xs sm:text-sm text-rose-700 dark:text-rose-300 italic">No notes saved yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = notes.map((note) => `
+        <article class="rounded-2xl bg-cream-50/90 dark:bg-rose-900/35 border border-blush-200/80 dark:border-rose-800/80 p-3.5 sm:p-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="font-serif text-base font-bold text-rose-950 dark:text-cream-50">${escapeHtml(note.title)}</h4>
+              <span class="text-xs text-rose-600 dark:text-rose-300">${escapeHtml(note.createdAt)}</span>
+            </div>
+            <button type="button" onclick="deleteNote('${escapeAttr(note.id)}')" class="text-xs text-rose-500 hover:text-rose-700 px-2 py-1 rounded-lg">Delete</button>
+          </div>
+          <p class="text-xs sm:text-sm text-rose-900 dark:text-rose-100 whitespace-pre-line mt-2 leading-relaxed">${escapeHtml(note.body)}</p>
+        </article>
+      `).join('');
+    }
+
+    function updateAnniversaryDate(isoStr) {
+      if (!isoStr) return;
+      writeStorage(STORAGE_KEYS.ANNIVERSARY, isoStr);
+      renderAnniversaryCounter();
+      renderHomeHub();
+      showToast('Special date updated!', '♥');
+    }
+
+    function renderAnniversaryCounter() {
+      const input = document.getElementById('anniversary-date-input');
+      const savedDate = readStorage(STORAGE_KEYS.ANNIVERSARY, '2026-11-30');
+      if (input && input.value !== savedDate) {
+        input.value = savedDate;
+      }
+
+      const [y, m, d] = savedDate.split('-').map(Number);
+      const start = new Date(y, (m || 1) - 1, d || 1);
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffMs = Math.max(0, todayMid - start);
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const totalMonths = Math.floor(totalDays / 30.4375);
+      const totalYears = Math.floor(totalDays / 365.25);
+
+      const daysEl = document.getElementById('counter-days');
+      const monthsEl = document.getElementById('counter-months');
+      const yearsEl = document.getElementById('counter-years');
+
+      if (daysEl) daysEl.textContent = totalDays.toLocaleString();
+      if (monthsEl) monthsEl.textContent = totalMonths.toLocaleString();
+      if (yearsEl) yearsEl.textContent = totalYears.toLocaleString();
+    }
+
+    function cycleLoveWish() {
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+      const wishes = dict.wishes || TRANSLATIONS.en.wishes;
+      wishIndex = (wishIndex + 1) % wishes.length;
+      const wishEl = document.getElementById('love-wish-text');
+      if (wishEl) wishEl.textContent = wishes[wishIndex];
+    }
+
+    function handleAddMemory(event) {
+      event.preventDefault();
+      const input = document.getElementById('memory-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+
+      const memories = readStorage(STORAGE_KEYS.MEMORIES, []);
+      memories.unshift({
+        id: 'mem-' + Date.now(),
+        text,
+        date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+      });
+      writeStorage(STORAGE_KEYS.MEMORIES, memories);
+      renderMemories();
+      input.value = '';
+      showToast('Memory pinned!', '✨');
+    }
+
+    function deleteMemory(memId) {
+      const memories = readStorage(STORAGE_KEYS.MEMORIES, []).filter((m) => m.id !== memId);
+      writeStorage(STORAGE_KEYS.MEMORIES, memories);
+      renderMemories();
+    }
+
+    function renderMemories() {
+      const list = document.getElementById('memories-list');
+      if (!list) return;
+      const memories = readStorage(STORAGE_KEYS.MEMORIES, []);
+
+      if (!memories.length) {
+        list.innerHTML = `<li class="text-xs sm:text-sm text-rose-700 dark:text-rose-300 italic">No pinned memories yet.</li>`;
+        return;
+      }
+
+      list.innerHTML = memories.map((m) => `
+        <li class="flex items-start justify-between gap-2 rounded-2xl bg-cream-50 dark:bg-rose-900/40 border border-gold-300/40 px-3.5 py-2.5">
+          <div class="flex items-start gap-2">
+            <span class="text-gold-600 dark:text-gold-300 mt-0.5">✦</span>
+            <div>
+              <p class="text-xs sm:text-sm text-rose-950 dark:text-cream-50 font-medium">${escapeHtml(m.text)}</p>
+              <span class="text-[11px] text-rose-600 dark:text-rose-300">${escapeHtml(m.date)}</span>
+            </div>
+          </div>
+          <button type="button" onclick="deleteMemory('${escapeAttr(m.id)}')" class="text-xs text-rose-500 hover:text-rose-700 px-1.5 py-0.5">✕</button>
+        </li>
+      `).join('');
+    }
+
+    function renderKeepsakes() {
+      renderAnniversaryCounter();
+      renderMemories();
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+      const wishEl = document.getElementById('love-wish-text');
+      if (wishEl && dict.wishes) {
+        wishEl.textContent = dict.wishes[wishIndex % dict.wishes.length];
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+    }
+
+    // Keyboard navigation for full-screen gallery & video
+    document.addEventListener('keydown', (e) => {
+      const photoModal = document.getElementById('photo-modal');
+      if (photoModal && !photoModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closePhotoModal();
+        if (e.key === 'ArrowRight') stepGalleryPhoto(1);
+        if (e.key === 'ArrowLeft') stepGalleryPhoto(-1);
+      }
+      const videoModal = document.getElementById('video-modal');
+      if (videoModal && !videoModal.classList.contains('hidden') && e.key === 'Escape') {
+        closeVideoModal();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initFloatingHearts();
+      seedDefaults();
+
+      const savedDark = readStorage(STORAGE_KEYS.DARK_MODE, false);
+      applyDarkMode(Boolean(savedDark));
+
+      const savedLang = readStorage(STORAGE_KEYS.LANGUAGE, 'en');
+      setLanguage(savedLang);
+
+      applyProfilePictureEverywhere(getActiveProfilePicture());
+      setupServiceWorker();
+
+      const savedProfile = readStorage(STORAGE_KEYS.PROFILE, null);
+      const isUnlocked = readStorage(STORAGE_KEYS.UNLOCKED, false);
+
+      if (savedProfile) {
+        const nameInput = document.getElementById('visitor-name');
+        const dobInput = document.getElementById('visitor-dob');
+        if (nameInput) nameInput.value = savedProfile.name || '';
+        if (dobInput) dobInput.value = savedProfile.dob || '';
+      }
+
+      if (isUnlocked && savedProfile && savedProfile.name) {
+        enterAppShell(savedProfile);
+      }
+    });
+  </script>
+</body>
+</html>
